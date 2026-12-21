@@ -68,6 +68,41 @@
   color: transparent;
 }
 
+/* Date and time boxes must never be wider than their column. iPhone/iPad Safari gives them a
+   built-in minimum width, which pushed the "Hour" box outside the booking card. */
+input[type='date'],
+input[type='time'] {
+  position: relative;
+  min-width: 0;
+  max-width: 100%;
+}
+/* Chrome/Edge: hide the browser's own calendar/clock icon (the field already shows ours) but keep
+   it covering the whole box, so a click anywhere opens the picker. */
+input[type='date']::-webkit-calendar-picker-indicator,
+input[type='time']::-webkit-calendar-picker-indicator {
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  opacity: 0;
+  cursor: pointer;
+}
+@supports (-webkit-touch-callout: none) {
+  /* iOS only: drop the native look (which carries that minimum width) and keep the text left-aligned
+     like the other fields. Tapping still opens the native date/time picker. */
+  input[type='date'],
+  input[type='time'] {
+    -webkit-appearance: none;
+    appearance: none;
+    display: block;
+  }
+  input[type='date']::-webkit-date-and-time-value,
+  input[type='time']::-webkit-date-and-time-value {
+    text-align: left;
+    min-height: 1.5em;
+  }
+}
+
 .skip-link {
   position: absolute;
   left: 1rem;

@@ -10,7 +10,8 @@ export function Field({ label, error, hint, required, children, className = '', 
   const id = useId();
   const describedBy = error ? `${id}-err` : hint ? `${id}-hint` : undefined;
   return (
-    <div className={className}>
+    // min-w-0: lets the field shrink inside grid/flex rows instead of overflowing them.
+    <div className={`min-w-0 ${className}`}>
       {label && (
         <label htmlFor={id} className={`mb-1.5 block text-[13px] font-semibold text-navy/75 ${labelClassName}`}>
           {label}
@@ -33,8 +34,8 @@ export function Field({ label, error, hint, required, children, className = '', 
 
 export const Input = forwardRef(function Input({ icon: IconC, error, className = '', ...props }, ref) {
   return (
-    <div className="relative">
-      {IconC && <IconC className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-navy/40" aria-hidden="true" />}
+    <div className="relative min-w-0">
+      {IconC && <IconC className="pointer-events-none absolute top-1/2 left-4 z-10 size-[18px] -translate-y-1/2 text-navy/40" aria-hidden="true" />}
       <input ref={ref} className={`${inputBase} ${error ? bad : ok} h-[52px] ${IconC ? 'pl-11' : 'pl-4'} pr-4 ${className}`} {...props} />
     </div>
   );

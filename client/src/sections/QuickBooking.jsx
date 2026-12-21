@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { ArrowRight, MapPin, Navigation, Users } from 'lucide-react';
+import { ArrowRight, CalendarDays, Clock, MapPin, Navigation, Users } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { Reveal } from '../components/ui/Media.jsx';
@@ -94,7 +94,7 @@ export function QuickBooking() {
               <option key={p.id || p.name} value={p.name} />
             ))}
           </datalist>
-          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-[1.5fr_1.5fr_1.1fr_0.85fr_0.8fr_auto] xl:items-start">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 xl:grid-cols-[1.3fr_1.3fr_1.15fr_1fr_0.8fr_auto] xl:items-start">
             <div className="relative col-span-2 grid gap-3 sm:gap-4 md:col-span-4 md:grid-cols-2 xl:col-span-2">
               <Field label={t('widget.origin')} error={errors.pickup}>
                 {(a) =>
@@ -115,10 +115,10 @@ export function QuickBooking() {
               </Field>
             </div>
             <Field label={t('widget.date')} error={errors.date}>
-              {(a) => <Input {...a} type="date" min={today} value={v.date} onChange={set('date')} error={errors.date} className={v.date ? '' : 'is-empty'} />}
+              {(a) => <Input {...a} icon={CalendarDays} type="date" min={today} value={v.date} onChange={set('date')} error={errors.date} className={v.date ? '' : 'is-empty'} />}
             </Field>
             <Field label={t('widget.time')} error={errors.time}>
-              {(a) => <Input {...a} type="time" step={300} value={v.time} onChange={set('time')} error={errors.time} className={v.time ? '' : 'is-empty'} />}
+              {(a) => <Input {...a} icon={Clock} type="time" step={300} value={v.time} onChange={set('time')} error={errors.time} className={v.time ? '' : 'is-empty'} />}
             </Field>
             <Field label={t('common.passengers')} className="col-span-2 sm:col-span-1">
               {(a) => (

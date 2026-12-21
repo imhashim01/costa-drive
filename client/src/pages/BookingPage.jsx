@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { AlertCircle, ArrowRight, Baby, ChevronDown, Luggage, Mail, MapPin, Navigation, Phone, Plane, ShieldCheck, User, Users } from 'lucide-react';
+import { AlertCircle, ArrowRight, Baby, CalendarDays, Clock, ChevronDown, Luggage, Mail, MapPin, Navigation, Phone, Plane, ShieldCheck, User, Users } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { Seo } from '../components/Seo.jsx';
@@ -249,18 +249,18 @@ export function BookingPage() {
                   {(a) => <Input {...a} icon={Navigation} list="booking-places" autoComplete="off" placeholder={t('widget.destinationPlaceholder')} error={errors.destination} {...register('destination')} />}
                 </Field>
                 <Field label={t('widget.date')} required error={errors.date?.message}>
-                  {(a) => <Input {...a} type="date" min={today} error={errors.date} {...register('date')} />}
+                  {(a) => <Input {...a} icon={CalendarDays} type="date" min={today} error={errors.date} {...register('date')} />}
                 </Field>
                 <Field label={t('widget.time')} required error={errors.time?.message}>
-                  {(a) => <Input {...a} type="time" step={300} error={errors.time} {...register('time')} />}
+                  {(a) => <Input {...a} icon={Clock} type="time" step={300} error={errors.time} {...register('time')} />}
                 </Field>
                 {w.tripType === 'return' && (
                   <>
                     <Field label={t('booking.returnDate')} required error={errors.returnDate?.message}>
-                      {(a) => <Input {...a} type="date" min={w.date || today} error={errors.returnDate} {...register('returnDate')} />}
+                      {(a) => <Input {...a} icon={CalendarDays} type="date" min={w.date || today} error={errors.returnDate} {...register('returnDate')} />}
                     </Field>
                     <Field label={t('booking.returnTime')} required error={errors.returnTime?.message}>
-                      {(a) => <Input {...a} type="time" step={300} error={errors.returnTime} {...register('returnTime')} />}
+                      {(a) => <Input {...a} icon={Clock} type="time" step={300} error={errors.returnTime} {...register('returnTime')} />}
                     </Field>
                   </>
                 )}
