@@ -177,27 +177,81 @@ prerendering later. Language is not in the URL (no hreflang) — see assumptions
 
 ## 8. Deployment
 
-**MongoDB Atlas** → create a cluster + database user, allow your host's IPs, copy the `mongodb+srv://` URI.
+### Option A: Vercel, website + API in ONE project (lowest usage)
 
-**API on Render** (or Railway): root directory `server`, build `npm ci --omit=dev`, start `npm start`,
-health check `/api/health` (a `render.yaml` blueprint is included). Environment:
+The repository root contains `vercel.json` and `api/index.js`, so a single Vercel project serves the
+React site (static files from the CDN) **and** the Express API (one Vercel Function at `/api/*`) on
+the same domain.
+
+**1. MongoDB Atlas**: create the cluster and a database user. Network Access → allow `0.0.0.0/0`
+(Vercel functions have no fixed IP; the password protects the database). Note the cluster's region.
+
+**2. Vercel → Add New Project →** import the repo. **Root Directory: leave empty** (repository root).
+Framework preset: *Other*. Install/build/output are read from `vercel.json`. Environment variables:
 
 ```
-NODE_ENV=production  MONGODB_URI=…  JWT_SECRET=<48+ random chars>
-CLIENT_URL=https://<your-frontend-domain>  TRUST_PROXY=1  COOKIE_SECURE=true
-COOKIE_SAMESITE=none   # if frontend and API are on different sites (vercel.app + onrender.com)
-COOKIE_SAMESITE=lax    # if both share a domain (www.example.es + api.example.es) — recommended
-EMAIL_* (optional)
+NODE_ENV=production
+MONGODB_URI=mongodb+srv://…            # production database
+JWT_SECRET=<48+ random characters>      # node -e "console.log(require('crypto').randomBytes(48).toString('base64url'))"
+CLIENT_URL=https://www.your-domain.es  # the public domain (the *.vercel.app addresses are accepted automatically)
+COOKIE_SECURE=true
+COOKIE_SAMESITE=lax
+VITE_SITE_URL=https://www.your-domain.es
+# leave VITE_API_URL EMPTY: the API is on the same domain
+# EMAIL_* optional
 ```
-Then run once from your machine (with the production `MONGODB_URI` in a local .env):
-`npm run create-admin`. Do **not** run `seed:demo` in production.
 
-**Frontend on Vercel**: root directory `client`, framework Vite, build `npm run build`, output `dist`.
-Environment: `VITE_API_URL=https://<api-host>` and `VITE_SITE_URL=https://<frontend-domain>`.
-`vercel.json` provides SPA rewrites and security headers.
+**3. Function region**: Project → Settings → Functions → Region: choose the region **closest to your
+Atlas cluster** (e.g. Atlas Frankfurt → `fra1`, Paris → `cdg1`, AWS N. Virginia → `iad1`). Every
+database query then takes ~1–2 ms instead of ~80–100 ms.
 
-Note: Safari blocks third-party cookies, so for a reliable admin login on all browsers put the API on
-a subdomain of the site (e.g. `api.costadrive.es`) and use `COOKIE_SAMESITE=lax`.
+**4. Once, from your PC** with the production `MONGODB_URI` in `server/.env`:
+```
+cd server
+npm run create-admin        # also creates the database indexes
+npm run seed:demo           # optional starting content (pickup points, destinations, contact…)
+```
+Then in Admin: delete the demo testimonials and review every item marked DEMO.
+After future updates that add indexes: `npm run db:indexes`.
+
+### Why it uses very little Vercel usage (Fluid Active CPU, Fast Origin Transfer, Fast Data Transfer)
+- **Same domain** for site and API → no CORS pre-flight requests (they would double the function calls).
+- **Public data is CDN-cached**: `/api/site` returns settings, services, fleet, pricing and reviews in
+  ONE request with `s-maxage=300, stale-while-revalidate=86400`. Nearly all visits are answered by
+  the CDN without running the function or touching MongoDB. Admin edits appear within ~5 minutes.
+- **Uploaded images** (`/api/media/:id`) are immutable and CDN-cached for a year: each is read from
+  MongoDB once per CDN region, not once per visitor.
+- **Photos**: every site photo has a WebP copy (~50% smaller; cards capped at 1200 px) served via
+  `<picture>`, all lazy-loaded except the hero. Admin uploads are resized **in the browser** to
+  1600 px WebP before upload (no server CPU; stays under Vercel's 4.5 MB body limit).
+  After adding photos to `client/public/images`, run `npm install --no-save sharp && npm run images`.
+- **Taximeter mode** makes no fare-quote calls while the customer types.
+- **Database**: one cached connection per function instance (Fluid compute reuses it), small pool,
+  and no index building on cold starts.
+- JS/CSS have hashed names and are cached for a year; `/images` for a week; the admin panel is a
+  separate chunk only admins download. There is no polling and no scheduled job.
+
+### Option B: two separate Vercel projects (website and API)
+
+Both projects are created from the same GitHub repo:
+
+| | Frontend project | API project |
+|---|---|---|
+| Root Directory | `client` | `server` |
+| Framework | Vite | Other (`server/vercel.json` sets everything) |
+| Node.js | 22.x | 22.x |
+| Env | `VITE_API_URL=https://<api-domain>`<br>`VITE_SITE_URL=https://<site-domain>` | `NODE_ENV=production`, `MONGODB_URI`, `JWT_SECRET`,<br>`CLIENT_URL=https://<site-domain>`, `COOKIE_SECURE=true`,<br>`COOKIE_SAMESITE=none` (while on *.vercel.app; `lax` with your own domains) |
+
+- Public GET requests carry no custom header, so the browser sends them without a CORS pre-flight;
+  pre-flights for bookings/admin writes are re-used for 2 hours. The CDN caching above still applies.
+- **Admin login across two *.vercel.app addresses uses third-party cookies**, which Safari (iPhone,
+  Mac) blocks. Use your own domain for both — e.g. `www.costadrive.es` (frontend) and
+  `api.costadrive.es` (API) — then set `COOKIE_SAMESITE=lax` and the admin works in every browser.
+- Set the API project's Function Region close to the Atlas cluster.
+
+### Alternative: API on Render, site on Vercel
+`render.yaml` is still included (root `server`, start `npm start`, health `/api/health`). Then set
+`VITE_API_URL=https://<api-host>`, `TRUST_PROXY=1`, and use `client` as the Vercel root directory.
 
 ## What still needs to be configured
 
@@ -211,7 +265,7 @@ a subdomain of the site (e.g. `api.costadrive.es`) and use `COOKIE_SAMESITE=lax`
 | Real, consented testimonials (delete the demo ones) | Admin → Opiniones |
 | Photos for hero/about/CTA | `client/public/images/` (see its README) or admin uploads |
 | SMTP credentials — **email is currently NOT configured** | `server/.env` `EMAIL_*` |
-| Domain, `VITE_SITE_URL`, `seo.siteUrl` | Vercel env + Admin → Ajustes → SEO |
+| Domain, `VITE_SITE_URL`, `CLIENT_URL`, `seo.siteUrl` | Vercel env + Admin → Ajustes → SEO |
 | Native-speaker review of CA/FR/DE/RU/NL translations | `client/src/i18n/locales/` |
 | Large vehicle for 5–8 passengers (the demo van is a placeholder) | Admin → Flota |
 

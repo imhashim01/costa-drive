@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /reserva/confirmacion
+
+# Sitemap URL is written by scripts/generate-sitemap.mjs at build time.
