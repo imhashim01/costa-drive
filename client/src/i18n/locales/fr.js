@@ -22,7 +22,7 @@ export default {
 
   'airport.eyebrow': 'Transferts aéroport', 'airport.title': 'Voyagez l’esprit tranquille.',
   'airport.text': 'Les vacances commencent avant le décollage. Réservez votre transfert à l’avance et oubliez parkings, horaires de bus et files d’attente : nous vous prenons à votre porte et vous déposons au terminal, avec de l’avance.',
-  'airport.badge': 'Gérone · Barcelone · Perpignan', 'airport.badgeSub': 'Aéroports de référence (à confirmer)', 'airport.cta': 'Découvrir le service',
+  'airport.badge': 'Gérone · Barcelone · Perpignan', 'airport.badgeSub': "Transferts aéroport 24 h/24", 'airport.cta': 'Découvrir le service',
 
   'pricing.eyebrow': 'Tarifs', 'pricing.title': 'Des prix clairs dès le départ.', 'pricing.text': "Nous appliquons les tarifs officiels du taxi : le prix est fixé par le taximètre homologué du véhicule.",
   'pricing.official': 'Tarif officiel', 'pricing.officialText': 'Trajets urbains et interurbains au taximètre.', 'pricing.closed': "Tarifs réglementés", 'pricing.closedText': "Prix approuvés par l’administration, identiques pour tous les clients.",
@@ -132,4 +132,22 @@ export default {
   "review.errText": "Écrivez au moins 10 caractères.",
   "review.errRef": "Format de référence non valide (ex. TS-261223-AB12C).",
   "review.errTooMany": "Vous avez envoyé plusieurs avis d’affilée. Réessayez plus tard.",
+  "about.years": "ans\nd’expérience",
+  // Welcome popup and fare table (Dec 2026)
+  "popup.title": "Besoin d’un taxi ?",
+  "popup.text": "Appelez-nous et réservez votre taxi",
+  "popup.book": "Réserver en 1 minute",
+  "popup.close": "Fermer",
+  "prices.approx": "Env.",
+  "prices.seeAll": "Voir tous les tarifs",
+  "prices.title": "Tarifs indicatifs",
+  "prices.from": "Depuis {place}",
+  "prices.search": "Rechercher une destination…",
+  "prices.destination": "Destination",
+  "prices.day": "Lundi au vendredi",
+  "prices.dayHours": "08:00 – 20:00",
+  "prices.night": "Nuits et jours fériés",
+  "prices.nightHours": "20:00 – 08:00 · week-ends",
+  "prices.note": "Prix indicatifs par trajet et par véhicule. Péages et suppléments non compris. Le montant final est celui du taximètre.",
+  "prices.noResults": "Aucun tarif pour cette recherche. Appelez-nous pour un prix.",
 };

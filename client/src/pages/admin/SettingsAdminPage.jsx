@@ -60,9 +60,13 @@ export function SettingsAdminPage() {
     setBusy(true);
     setErrors({});
     const body = {
-      company: { brandName: s.company.brandName, tagline: s.company.tagline || '', legalName: s.company.legalName, taxId: s.company.taxId, registryInfo: s.company.registryInfo, licenseInfo: s.company.licenseInfo, address: s.company.address, logo: s.company.logo || '' },
+      company: { brandName: s.company.brandName, tagline: s.company.tagline || '', yearsExperience: s.company.yearsExperience === '' || s.company.yearsExperience == null ? null : Number(s.company.yearsExperience), legalName: s.company.legalName, taxId: s.company.taxId, registryInfo: s.company.registryInfo, licenseInfo: s.company.licenseInfo, address: s.company.address, logo: s.company.logo || '' },
       contact: { ...s.contact, openingHours: L5(s.contact.openingHours) },
       social: s.social,
+      googleReviews: {
+        rating: s.googleReviews?.rating === '' || s.googleReviews?.rating == null ? null : Number(String(s.googleReviews.rating).replace(',', '.')),
+        count: s.googleReviews?.count === '' || s.googleReviews?.count == null ? null : Number(s.googleReviews.count),
+      },
       hero: { eyebrow: L5(s.hero.eyebrow), titleStart: L5(s.hero.titleStart), titleHighlight: L5(s.hero.titleHighlight), titleEnd: L5(s.hero.titleEnd), subtitle: L5(s.hero.subtitle), image: s.hero.image || '' },
       about: { text: L5(s.about.text), image: s.about.image || '' },
       heroHighlights: (s.heroHighlights || []).map((b) => ({ icon: b.icon, title: L5(b.title), text: L5(b.text) })),
@@ -80,7 +84,7 @@ export function SettingsAdminPage() {
       setErrors(err.fieldErrors);
       toast.error(err.message);
       const first = Object.keys(err.fieldErrors)[0]?.split('.')[0];
-      const map = { company: 'company', contact: 'contact', social: 'contact', hero: 'home', about: 'home', benefits: 'home', heroHighlights: 'home', places: 'places', booking: 'booking', seo: 'seo', legal: 'seo' };
+      const map = { company: 'company', contact: 'contact', social: 'contact', googleReviews: 'contact', hero: 'home', about: 'home', benefits: 'home', heroHighlights: 'home', places: 'places', booking: 'booking', seo: 'seo', legal: 'seo' };
       if (map[first]) setTab(map[first]);
     } finally {
       setBusy(false);
@@ -103,6 +107,7 @@ export function SettingsAdminPage() {
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label="Nombre comercial" value={s.company.brandName} onChange={setIn('company', 'brandName')} error={errors['company.brandName']} />
             <TextField label="Texto bajo el logo (ej. Empuriabrava)" value={s.company.tagline || ''} onChange={setIn('company', 'tagline')} error={errors['company.tagline']} maxLength={60} />
+            <TextField label="Años de experiencia (se muestra en «Nosotros»)" inputMode="numeric" value={s.company.yearsExperience ?? ''} onChange={setIn('company', 'yearsExperience')} error={errors['company.yearsExperience']} />
             <TextField label="Razón social" value={s.company.legalName} onChange={setIn('company', 'legalName')} />
             <TextField label="NIF / CIF" value={s.company.taxId} onChange={setIn('company', 'taxId')} />
             <TextField label="Licencia / autorización de transporte" value={s.company.licenseInfo} onChange={setIn('company', 'licenseInfo')} />
@@ -128,8 +133,18 @@ export function SettingsAdminPage() {
           <Card title="Redes sociales">
             <div className="grid gap-4 sm:grid-cols-2">
               {['instagram', 'facebook', 'google', 'tripadvisor'].map((k) => (
-                <TextField key={k} label={k[0].toUpperCase() + k.slice(1)} placeholder="https://…" value={s.social?.[k] || ''} onChange={(e) => setS((x) => ({ ...x, social: { ...x.social, [k]: e.target.value } }))} error={errors[`social.${k}`]} />
+                <TextField key={k} label={k === 'google' ? 'Google (enlace a la ficha / reseñas)' : k[0].toUpperCase() + k.slice(1)} placeholder="https://…" value={s.social?.[k] || ''} onChange={(e) => setS((x) => ({ ...x, social: { ...x.social, [k]: e.target.value } }))} error={errors[`social.${k}`]} />
               ))}
+            </div>
+          </Card>
+          <Card title="Valoración en Google (estrellas de la portada)">
+            <p className="mb-4 text-[13.5px] text-muted">
+              Copia aquí la nota y el número de reseñas <b>reales</b> de la ficha de Google del negocio y actualízalos de vez en cuando. Se muestran arriba en la portada
+              (★ 4,8 · 120 opiniones) con enlace a Google. Si lo dejas vacío, se usan las opiniones aprobadas en esta web. No pongas cifras inventadas: es publicidad engañosa.
+            </p>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <TextField label="Nota media (1 a 5, ej. 4,8)" inputMode="decimal" value={s.googleReviews?.rating ?? ''} onChange={(e) => setS((x) => ({ ...x, googleReviews: { ...x.googleReviews, rating: e.target.value } }))} error={errors['googleReviews.rating']} />
+              <TextField label="Número de reseñas" inputMode="numeric" value={s.googleReviews?.count ?? ''} onChange={(e) => setS((x) => ({ ...x, googleReviews: { ...x.googleReviews, count: e.target.value } }))} error={errors['googleReviews.count']} />
             </div>
           </Card>
         </div>

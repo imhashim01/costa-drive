@@ -30,6 +30,7 @@ export const demoSettings = {
   company: {
     brandName: 'Taxi Selva',
     tagline: 'Empuriabrava',
+    yearsExperience: 15, // client: "we have 15 years of experience"
     legalName: '',
     taxId: '',
     registryInfo: '',
@@ -47,7 +48,7 @@ export const demoSettings = {
     available24h: true, // "Servicio 24H" (client's sign)
   },
   hero: {
-    eyebrow: L('Servicio de taxi · Costa Brava', 'Servei de taxi · Costa Brava', 'Taxi service · Costa Brava', 'Service de taxi · Costa Brava', 'Taxiservice · Costa Brava', 'Такси · Коста-Брава', 'Taxiservice · Costa Brava'),
+    eyebrow: L('Servicio de taxi · Empuriabrava', 'Servei de taxi · Empuriabrava', 'Taxi service · Empuriabrava', 'Service de taxi · Empuriabrava', 'Taxiservice · Empuriabrava', 'Такси · Эмпуриабрава', 'Taxiservice · Empuriabrava'),
     titleStart: L('Servicio de taxi en', 'Servei de taxi a', 'Taxi service in', 'Service de taxi à', 'Taxiservice in', 'Такси в', 'Taxiservice in'),
     titleHighlight: L('Empuriabrava o Castelló d’Empúries', 'Empuriabrava o Castelló d’Empúries', 'Empuriabrava or Castelló d’Empúries', 'Empuriabrava ou Castelló d’Empúries', 'Empuriabrava oder Castelló d’Empúries', 'Эмпуриабраве и Кастельо-д’Эмпуриес', 'Empuriabrava of Castelló d’Empúries'),
     titleEnd: L('las 24 horas', 'les 24 hores', '24 hours a day', '24 heures sur 24', '24 Stunden am Tag', '24 часа в сутки', '24 uur per dag'),
@@ -64,25 +65,25 @@ export const demoSettings = {
   },
   about: {
     text: L(
-      'Somos un servicio local de la Costa Brava. Conocemos sus carreteras, sus pueblos y sus horarios, y sabemos que detrás de cada viaje hay un vuelo que no se puede perder o una familia que quiere llegar descansada.',
-      'Som un servei local de la Costa Brava. Coneixem les seves carreteres, els seus pobles i els seus horaris.',
-      'We are a local Costa Brava service. We know its roads, its towns and its timetables, and we know that behind every journey there is a flight you cannot miss or a family that wants to arrive rested.',
-      'Nous sommes un service local de la Costa Brava. Nous connaissons ses routes, ses villages et ses horaires.',
-      'Wir sind ein lokaler Service an der Costa Brava. Wir kennen ihre Straßen, ihre Orte und ihre Fahrpläne – und wissen, dass hinter jeder Fahrt ein Flug steht, der nicht verpasst werden darf.',
-      'Мы — местная служба такси на Коста-Браве. Мы знаем здешние дороги, городки и расписания и понимаем, что за каждой поездкой стоит рейс, на который нельзя опоздать.',
-      'Wij zijn een lokale dienst aan de Costa Brava. We kennen de wegen, de dorpen en de dienstregelingen.',
+      'Llevamos 15 años trabajando como taxi en Empuriabrava y la Costa Brava. Conocemos sus carreteras, sus pueblos y sus horarios, y sabemos que detrás de cada viaje hay un vuelo que no se puede perder o una familia que quiere llegar descansada.',
+      'Fa 15 anys que treballem com a taxi a Empuriabrava i la Costa Brava. Coneixem les seves carreteres, els seus pobles i els seus horaris.',
+      'We have been driving taxis in Empuriabrava and on the Costa Brava for 15 years. We know its roads, its towns and its timetables, and we know that behind every journey there is a flight you cannot miss or a family that wants to arrive rested.',
+      'Depuis 15 ans, nous sommes taxi à Empuriabrava et sur la Costa Brava. Nous connaissons ses routes, ses villages et ses horaires.',
+      'Seit 15 Jahren fahren wir Taxi in Empuriabrava und an der Costa Brava. Wir kennen ihre Straßen, ihre Orte und ihre Fahrpläne – und wissen, dass hinter jeder Fahrt ein Flug steht, der nicht verpasst werden darf.',
+      'Уже 15 лет мы работаем в такси в Эмпуриабраве и на Коста-Браве. Мы знаем здешние дороги, городки и расписания и понимаем, что за каждой поездкой стоит рейс, на который нельзя опоздать.',
+      'Al 15 jaar rijden wij taxi in Empuriabrava en aan de Costa Brava. We kennen de wegen, de dorpen en de dienstregelingen.',
     ),
     image: '/images/taxi-insignia-front.jpg',
   },
   heroHighlights: [
     { icon: 'clock', title: L('Servicio 24 horas', 'Servei 24 hores', '24-hour service', 'Service 24 h/24', '24-Stunden-Service', 'Круглосуточно', '24-uursservice'), text: L('') },
-    { icon: 'badge-check', title: L('Conductores profesionales', 'Conductors professionals', 'Professional drivers', 'Chauffeurs professionnels', 'Professionelle Fahrer', 'Опытные водители', 'Professionele chauffeurs'), text: L('') },
+    { icon: 'badge-check', title: L('15 años de experiencia', '15 anys d’experiència', '15 years of experience', '15 ans d’expérience', '15 Jahre Erfahrung', '15 лет опыта', '15 jaar ervaring'), text: L('') },
     { icon: 'plane', title: L('Aeropuertos y AVE', 'Aeroports i AVE', 'Airports & high-speed rail', 'Aéroports et TGV', 'Flughäfen & Schnellzug', 'Аэропорты и скоростные поезда', 'Luchthavens & hogesnelheidstrein'), text: L('') },
     { icon: 'timer', title: L('Tarifa oficial con taxímetro', 'Tarifa oficial amb taxímetre', 'Official taximeter fare', 'Tarif officiel au taximètre', 'Offizieller Taxametertarif', 'Официальный тариф по таксометру', 'Officieel tarief met taximeter'), text: L('') },
   ],
   benefits: [
     { icon: 'heart-handshake', title: L('Atención personalizada', 'Atenció personalitzada', 'Personal attention', 'Service personnalisé', 'Persönlicher Service', 'Индивидуальный подход', 'Persoonlijke aandacht'), text: L('Te atiende una persona, no un sistema. Escuchamos cada petición.', 'T’atén una persona, no un sistema.', 'You speak to a person, not a system. We listen to every request.', 'Une personne vous répond, pas un système.', 'Sie sprechen mit einem Menschen, nicht mit einem System.', 'С вами общается человек, а не система.', 'Je spreekt met een mens, niet met een systeem.') },
-    { icon: 'badge-check', title: L('Conductores profesionales', 'Conductors professionals', 'Professional drivers', 'Chauffeurs professionnels', 'Professionelle Fahrer', 'Опытные водители', 'Professionele chauffeurs'), text: L('Conocen cada carretera de la Costa Brava y cuidan cada detalle.', 'Coneixen cada carretera de la Costa Brava.', 'They know every road on the Costa Brava and take care of every detail.', 'Ils connaissent chaque route de la Costa Brava.', 'Sie kennen jede Straße an der Costa Brava.', 'Знают каждую дорогу Коста-Бравы.', 'Ze kennen elke weg aan de Costa Brava.') },
+    { icon: 'badge-check', title: L('15 años de experiencia', '15 anys d’experiència', '15 years of experience', '15 ans d’expérience', '15 Jahre Erfahrung', '15 лет опыта', '15 jaar ervaring'), text: L('Conductores profesionales que conocen cada carretera de la Costa Brava y cuidan cada detalle.', 'Conductors professionals que coneixen cada carretera de la Costa Brava.', 'Professional drivers who know every road on the Costa Brava and take care of every detail.', 'Des chauffeurs professionnels qui connaissent chaque route de la Costa Brava.', 'Professionelle Fahrer, die jede Straße an der Costa Brava kennen.', 'Профессиональные водители, которые знают каждую дорогу Коста-Бравы.', 'Professionele chauffeurs die elke weg aan de Costa Brava kennen.') },
     { icon: 'clock', title: L('Disponibilidad 24/7', 'Disponibilitat 24/7', 'Available 24/7', 'Disponible 24 h/24, 7 j/7', 'Rund um die Uhr erreichbar', 'Доступны 24/7', '24/7 beschikbaar'), text: L('Madrugadas, festivos y temporada alta incluidos.', 'Matinades, festius i temporada alta inclosos.', 'Early mornings, holidays and high season included.', 'Petits matins, jours fériés et haute saison compris.', 'Auch frühmorgens, an Feiertagen und in der Hochsaison.', 'Ранним утром, в праздники и в высокий сезон.', 'Vroege ochtenden, feestdagen en hoogseizoen inbegrepen.') },
     { icon: 'armchair', title: L('Vehículos cómodos', 'Vehicles còmodes', 'Comfortable vehicles', 'Véhicules confortables', 'Komfortable Fahrzeuge', 'Комфортные автомобили', 'Comfortabele voertuigen'), text: L('Flota limpia, climatizada y revisada con regularidad.', 'Flota neta, climatitzada i revisada regularment.', 'A clean, air-conditioned and regularly serviced fleet.', 'Flotte propre, climatisée et révisée régulièrement.', 'Saubere, klimatisierte und regelmäßig gewartete Fahrzeuge.', 'Чистые автомобили с кондиционером и регулярным обслуживанием.', 'Schone, gekoelde en regelmatig onderhouden vloot.') },
     { icon: 'shield-check', title: L('Servicio fiable', 'Servei fiable', 'Reliable service', 'Service fiable', 'Zuverlässiger Service', 'Надёжный сервис', 'Betrouwbare service'), text: L('Confirmamos cada reserva y llegamos a la hora acordada.', 'Confirmem cada reserva i arribem a l’hora acordada.', 'We confirm every booking and arrive at the agreed time.', 'Nous confirmons chaque réservation et arrivons à l’heure convenue.', 'Wir bestätigen jede Buchung und kommen pünktlich.', 'Подтверждаем каждую бронь и приезжаем вовремя.', 'We bevestigen elke boeking en zijn op tijd.') },
@@ -195,7 +196,7 @@ export const demoVehicles = [
     // The client's actual car (photos supplied by the client). Capacity: a saloon seats 4.
     name: L('Opel Insignia', 'Opel Insignia', 'Opel Insignia', 'Opel Insignia', 'Opel Insignia', 'Opel Insignia', 'Opel Insignia'),
     tagline: L('Taxi oficial, berlina confortable', 'Taxi oficial, berlina confortable', 'Licensed taxi, comfortable saloon', 'Taxi officiel, berline confortable', 'Offizielles Taxi, komfortable Limousine', 'Официальное такси, комфортный седан', 'Officiële taxi, comfortabele sedan'),
-    category: 'standard', image: '/images/taxi-insignia-side.jpg', passengerCapacity: 4, luggageCapacity: 3, sortOrder: 1, active: true, isDemo: true,
+    category: 'standard', image: '/images/taxi-insignia-side.jpg', passengerCapacity: 4, luggageCapacity: 3, sortOrder: 1, active: true, isDemo: false,
     features: [
       L('Climatización', 'Climatització', 'Air conditioning', 'Climatisation', 'Klimaanlage', 'Кондиционер', 'Airco'),
       L('Taxímetro homologado', 'Taxímetre homologat', 'Approved taximeter', 'Taximètre homologué', 'Geeichtes Taxameter', 'Сертифицированный таксометр', 'Goedgekeurde taximeter'),
@@ -203,9 +204,10 @@ export const demoVehicles = [
     ],
   },
   {
-    name: L('Vehículo de gran capacidad', 'Vehicle de gran capacitat', 'Large-capacity vehicle', 'Véhicule grande capacité', 'Großraumfahrzeug', 'Минивэн', 'Voertuig met grote capaciteit'),
+    // The client's 8-passenger Mercedes-Benz van (photo supplied by the client, 22 Dec 2026).
+    name: L('Mercedes-Benz · 8 plazas', 'Mercedes-Benz · 8 places', 'Mercedes-Benz · 8 seats', 'Mercedes-Benz · 8 places', 'Mercedes-Benz · 8 Plätze', 'Mercedes-Benz · 8 мест', 'Mercedes-Benz · 8 plaatsen'),
     tagline: L('Monovolumen para familias y grupos', 'Monovolum per a famílies i grups', 'People carrier for families and groups', 'Monospace pour familles et groupes', 'Van für Familien und Gruppen', 'Минивэн для семей и групп', 'MPV voor gezinnen en groepen'),
-    category: 'large', image: '/images/fleet-large.jpg', passengerCapacity: 8, luggageCapacity: 8, sortOrder: 2, active: true, isDemo: true,
+    category: 'large', image: '/images/fleet-large.jpg', passengerCapacity: 8, luggageCapacity: 8, sortOrder: 2, active: true, isDemo: false,
     features: [
       L('Hasta 8 pasajeros', 'Fins a 8 passatgers', 'Up to 8 passengers', 'Jusqu’à 8 passagers', 'Bis zu 8 Fahrgäste', 'До 8 пассажиров', 'Tot 8 passagiers'),
       L('Sillas infantiles bajo petición', 'Cadiretes infantils sota petició', 'Child seats on request', 'Sièges enfants sur demande', 'Kindersitze auf Anfrage', 'Детские кресла по запросу', 'Kinderzitjes op aanvraag'),
@@ -214,13 +216,71 @@ export const demoVehicles = [
   },
 ];
 
-// Frequent routes are shown without prices (fare by taximeter).
-export const demoRoutes = [
-  { origin: 'Empuriabrava', destination: 'Aeropuerto de Girona-Costa Brava', fixedFare: null, featured: true, sortOrder: 1, isDemo: true },
-  { origin: 'Castelló d’Empúries', destination: 'Aeropuerto de Barcelona-El Prat', fixedFare: null, featured: true, sortOrder: 2, isDemo: true },
-  { origin: 'Empuriabrava', destination: 'Aeropuerto de Perpiñán-Rivesaltes', fixedFare: null, featured: true, sortOrder: 3, isDemo: true },
-  { origin: 'Empuriabrava', destination: 'Estación Figueres Vilafant', fixedFare: null, featured: true, sortOrder: 4, isDemo: true },
+// Approximate fares from Empuriabrava supplied by the client (23 Dec 2026): weekdays 08:00–20:00 /
+// nights 20:00–08:00, weekends and holidays. Tolls and supplements not included. Editable in Admin → Tarifas.
+// They are the client's own data, so isDemo is false (a demo reset does not delete them).
+const CLIENT_FARES = [
+  { destination: "Área de l'Empordà", fixedFare: 48, fareNight: 52 },
+  { destination: "Andorra la Vella", fixedFare: 378, fareNight: 406 },
+  { destination: "Área Porta Catalana", fixedFare: 58, fareNight: 62 },
+  { destination: "Arenys de Mar", fixedFare: 180, fareNight: 195 },
+  { destination: "Banyoles", fixedFare: 78, fareNight: 84 },
+  { destination: "Barcelona Aeropuerto", fixedFare: 269, fareNight: 288, featured: true },
+  { destination: "Barcelona centro", fixedFare: 250, fareNight: 267 },
+  { destination: "Besalú", fixedFare: 73, fareNight: 79 },
+  { destination: "Blanes", fixedFare: 151, fareNight: 163 },
+  { destination: "Cadaqués", fixedFare: 45, fareNight: 50 },
+  { destination: "Calella", fixedFare: 165, fareNight: 178 },
+  { destination: "Carcassonne Aeropuerto", fixedFare: 319, fareNight: 342 },
+  { destination: "Castelldefels", fixedFare: 273, fareNight: 294 },
+  { destination: "Castelló d'Empúries", fixedFare: 14, fareNight: 15 },
+  { destination: "Cerbère", fixedFare: 75, fareNight: 80 },
+  { destination: "Empuriabrava bus", fixedFare: 10, fareNight: 12 },
+  { destination: "Figueres", fixedFare: 30, fareNight: 32 },
+  { destination: "Figueres AVE", fixedFare: 35, fareNight: 38, featured: true },
+  { destination: "Garriguella", fixedFare: 30, fareNight: 32 },
+  { destination: "Girona Aeropuerto", fixedFare: 108, fareNight: 117, featured: true },
+  { destination: "Girona AVE", fixedFare: 95, fareNight: 102 },
+  { destination: "L'Escala", fixedFare: 50, fareNight: 54 },
+  { destination: "L'Estartit", fixedFare: 77, fareNight: 82 },
+  { destination: "La Bisbal d'Empordà", fixedFare: 78, fareNight: 84 },
+  { destination: "La Jonquera", fixedFare: 65, fareNight: 69 },
+  { destination: "La Roca Village", fixedFare: 192, fareNight: 206 },
+  { destination: "Le Boulou", fixedFare: 86, fareNight: 92 },
+  { destination: "Le Perthus", fixedFare: 70, fareNight: 75 },
+  { destination: "Llançà", fixedFare: 45, fareNight: 50 },
+  { destination: "Lloret de Mar", fixedFare: 150, fareNight: 162 },
+  { destination: "Mataró", fixedFare: 196, fareNight: 210 },
+  { destination: "Montpellier", fixedFare: 360, fareNight: 388 },
+  { destination: "Narbonne", fixedFare: 237, fareNight: 255 },
+  { destination: "Olot", fixedFare: 103, fareNight: 110 },
+  { destination: "Palafrugell", fixedFare: 95, fareNight: 100 },
+  { destination: "Palamós", fixedFare: 112, fareNight: 120 },
+  { destination: "Palau-Saverdera", fixedFare: 25, fareNight: 27 },
+  { destination: "Pals", fixedFare: 85, fareNight: 90 },
+  { destination: "Pau", fixedFare: 28, fareNight: 30 },
+  { destination: "Peralada", fixedFare: 30, fareNight: 32 },
+  { destination: "Perpignan Aeropuerto", fixedFare: 125, fareNight: 135, featured: true },
+  { destination: "Perpignan TGV", fixedFare: 120, fareNight: 130 },
+  { destination: "Platja d'Aro", fixedFare: 122, fareNight: 130 },
+  { destination: "Port de la Selva", fixedFare: 60, fareNight: 65 },
+  { destination: "Portbou", fixedFare: 65, fareNight: 69 },
+  { destination: "Reus Aeropuerto", fixedFare: 394, fareNight: 423 },
+  { destination: "Roses", fixedFare: 22, fareNight: 24 },
+  { destination: "Roses Almadrava", fixedFare: 40, fareNight: 32 },
+  { destination: "Sant Feliu de Guíxols", fixedFare: 147, fareNight: 158 },
+  { destination: "Santa Margarida", fixedFare: 18, fareNight: 21 },
+  { destination: "Sant Pere Pescador", fixedFare: 26, fareNight: 29 },
+  { destination: "Terrassa", fixedFare: 248, fareNight: 267 },
+  { destination: "Torroella de Montgrí", fixedFare: 70, fareNight: 74 },
+  { destination: "Tossa de Mar", fixedFare: 167, fareNight: 179 },
+  { destination: "Toulouse Aeropuerto", fixedFare: 479, fareNight: 515 },
+  { destination: "Vic", fixedFare: 192, fareNight: 206 },
+  { destination: "Vila-sacra", fixedFare: 22, fareNight: 24 },
+  { destination: "Vilajuïga", fixedFare: 32, fareNight: 33 },
+  { destination: "Vilamalla", fixedFare: 32, fareNight: 33 },
 ];
+export const demoRoutes = CLIENT_FARES.map((r, i) => ({ origin: 'Empuriabrava', vehicleCategory: 'any', bidirectional: true, active: true, featured: false, ...r, sortOrder: i + 1, isDemo: false }));
 
 // No demo reviews: reviews on the site come only from real customers (Opiniones → approve).
 export const demoTestimonials = [];

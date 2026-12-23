@@ -6,13 +6,14 @@ import { useSiteData } from '../context/SiteDataContext.jsx';
 import { Icon } from '../components/ui/Icon.jsx';
 import { Reveal, SectionHeading, SmartImage } from '../components/ui/Media.jsx';
 import { Button } from '../components/ui/Button.jsx';
-import { Stars } from '../components/ui/Stars.jsx';
+import { RatingLink, Stars, displayRating } from '../components/ui/Stars.jsx';
 import { initials } from '../utils/format.js';
 
 export function AboutSection() {
   const { t, L } = useI18n();
   const { settings } = useSiteData();
   const benefits = settings?.benefits || [];
+  const years = Number(settings?.company?.yearsExperience) || 0;
   return (
     <section id="nosotros" className="relative overflow-hidden bg-navy py-20 text-white md:py-28">
       <div className="pointer-events-none absolute -top-40 -right-40 size-[520px] rounded-full bg-gold/10 blur-3xl" />
@@ -21,6 +22,12 @@ export function AboutSection() {
           <SectionHeading eyebrow={t('about.eyebrow')} title={t('about.title')} text={L(settings?.about?.text)} light />
           <Reveal className="relative mt-10 aspect-[16/9] overflow-hidden rounded-[24px]">
             <SmartImage src={settings?.about?.image || '/images/about.jpg'} alt="" wrapperClassName="absolute inset-0" />
+            {years > 0 && (
+              <span className="absolute bottom-4 left-4 flex items-center gap-3 rounded-2xl bg-gold px-4 py-3 text-navy shadow-float">
+                <span className="text-[34px] leading-none font-extrabold">{years}</span>
+                <span className="text-[13px] leading-tight font-bold whitespace-pre-line">{t('about.years')}</span>
+              </span>
+            )}
           </Reveal>
           <Button to="/reservar" className="mt-10">
             {t('common.bookNow')}
@@ -143,8 +150,10 @@ export function ZonesSection() {
 
 export function TestimonialsSection() {
   const { t, lang } = useI18n();
-  const { testimonials, reviews } = useSiteData();
+  const { testimonials, reviews, settings } = useSiteData();
   const count = reviews?.count || 0;
+  const g = displayRating(settings, null);
+  const google = g?.source === 'google' ? g : null;
   const avg = reviews?.average;
   const fmt = (n) => new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
   return (
@@ -153,6 +162,15 @@ export function TestimonialsSection() {
         <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading eyebrow={t('reviews.eyebrow')} title={t('reviews.title')} />
           <div className="flex flex-wrap items-center gap-4">
+            {google && (
+              <RatingLink rating={google} className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3 ring-1 ring-line transition hover:ring-navy/30">
+                <span className="text-[30px] font-extrabold text-navy">{fmt(google.average)}</span>
+                <span>
+                  <Stars value={google.average} label={t('reviews.ratingLabel', { avg: fmt(google.average) })} />
+                  <span className="block text-[13px] text-muted">Google · {t('reviews.count', { n: new Intl.NumberFormat(lang).format(google.count) })}</span>
+                </span>
+              </RatingLink>
+            )}
             {count > 0 && (
               <div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3 ring-1 ring-line">
                 <span className="text-[30px] font-extrabold text-navy">{fmt(avg)}</span>

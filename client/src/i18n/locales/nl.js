@@ -22,7 +22,7 @@ export default {
 
   'airport.eyebrow': 'Luchthavenvervoer', 'airport.title': 'Zorgeloos op reis.',
   'airport.text': 'De vakantie begint al vóór het opstijgen. Boek je transfer vooraf en vergeet parkeren, busdienstregelingen of wachtrijen: we halen je op aan de deur en zetten je ruim op tijd af bij de terminal.',
-  'airport.badge': 'Girona · Barcelona · Perpignan', 'airport.badgeSub': 'Referentieluchthavens (nog te bevestigen)', 'airport.cta': 'Ontdek de dienst',
+  'airport.badge': 'Girona · Barcelona · Perpignan', 'airport.badgeSub': "Luchthavenvervoer, 24 uur per dag", 'airport.cta': 'Ontdek de dienst',
 
   'pricing.eyebrow': 'Tarieven', 'pricing.title': 'Heldere prijzen vanaf het begin.', 'pricing.text': "We hanteren de officiële taxitarieven: de prijs wordt bepaald door de goedgekeurde taximeter van het voertuig.",
   'pricing.official': 'Officieel tarief', 'pricing.officialText': 'Ritten in en buiten de stad met taximeter.', 'pricing.closed': "Gereguleerde tarieven", 'pricing.closedText': "Prijzen goedgekeurd door de overheid, gelijk voor elke klant.",
@@ -132,4 +132,22 @@ export default {
   "review.errText": "Schrijf minimaal 10 tekens.",
   "review.errRef": "Ongeldig formaat (bijv. TS-261223-AB12C).",
   "review.errTooMany": "U heeft meerdere beoordelingen achter elkaar verstuurd. Probeer het later opnieuw.",
+  "about.years": "jaar\nervaring",
+  // Welcome popup and fare table (Dec 2026)
+  "popup.title": "Een taxi nodig?",
+  "popup.text": "Bel nu en boek uw taxi",
+  "popup.book": "Boek in 1 minuut",
+  "popup.close": "Sluiten",
+  "prices.approx": "Ca.",
+  "prices.seeAll": "Alle tarieven bekijken",
+  "prices.title": "Indicatieve tarieven",
+  "prices.from": "Vanaf {place}",
+  "prices.search": "Zoek bestemming…",
+  "prices.destination": "Bestemming",
+  "prices.day": "Maandag t/m vrijdag",
+  "prices.dayHours": "08:00 – 20:00",
+  "prices.night": "Nachten & feestdagen",
+  "prices.nightHours": "20:00 – 08:00 · weekenden",
+  "prices.note": "Indicatieve prijzen per rit en voertuig. Tol en toeslagen niet inbegrepen. Het eindbedrag is dat van de taximeter.",
+  "prices.noResults": "Geen tarieven voor deze zoekopdracht. Bel ons voor een prijs.",
 };

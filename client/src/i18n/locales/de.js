@@ -22,7 +22,7 @@ export default {
 
   'airport.eyebrow': 'Flughafentransfers', 'airport.title': 'Sorgenfrei reisen.',
   'airport.text': 'Der Urlaub beginnt schon vor dem Abflug. Buchen Sie Ihren Transfer im Voraus und vergessen Sie Parkplätze, Busfahrpläne und Warteschlangen: Wir holen Sie an der Haustür ab und bringen Sie rechtzeitig zum Terminal.',
-  'airport.badge': 'Girona · Barcelona · Perpignan', 'airport.badgeSub': 'Flughäfen in der Umgebung', 'airport.cta': 'Leistung entdecken',
+  'airport.badge': 'Girona · Barcelona · Perpignan', 'airport.badgeSub': "Flughafentransfers rund um die Uhr", 'airport.cta': 'Leistung entdecken',
 
   'pricing.eyebrow': 'Tarife', 'pricing.title': 'Klare Preise von Anfang an.',
   'pricing.text': 'Wir berechnen die offiziellen Taxitarife: Der Preis wird vom geeichten Taxameter des Fahrzeugs ermittelt.',
@@ -146,4 +146,22 @@ export default {
   "review.errText": "Schreiben Sie mindestens 10 Zeichen.",
   "review.errRef": "Ungültiges Format (z. B. TS-261223-AB12C).",
   "review.errTooMany": "Sie haben mehrere Bewertungen hintereinander gesendet. Bitte später erneut versuchen.",
+  "about.years": "Jahre\nErfahrung",
+  // Welcome popup and fare table (Dec 2026)
+  "popup.title": "Brauchen Sie ein Taxi?",
+  "popup.text": "Rufen Sie an und buchen Sie Ihr Taxi",
+  "popup.book": "In 1 Minute buchen",
+  "popup.close": "Schließen",
+  "prices.approx": "Ca.",
+  "prices.seeAll": "Alle Tarife ansehen",
+  "prices.title": "Ungefähre Tarife",
+  "prices.from": "Ab {place}",
+  "prices.search": "Ziel suchen…",
+  "prices.destination": "Ziel",
+  "prices.day": "Montag bis Freitag",
+  "prices.dayHours": "08:00 – 20:00",
+  "prices.night": "Nachts & Feiertage",
+  "prices.nightHours": "20:00 – 08:00 · Wochenende",
+  "prices.note": "Richtpreise pro Fahrt und Fahrzeug. Mautgebühren und Zuschläge nicht enthalten. Maßgeblich ist der Betrag auf dem Taxameter.",
+  "prices.noResults": "Keine Tarife für diese Suche. Rufen Sie uns für einen Preis an.",
 };

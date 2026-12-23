@@ -22,7 +22,7 @@ export default {
 
   'airport.eyebrow': 'Trasllats a l’aeroport', 'airport.title': 'Viatja sense preocupacions.',
   'airport.text': 'Les vacances comencen abans d’enlairar-te. Reserva el trasllat amb antelació i oblida’t d’aparcaments, horaris d’autobús o cues: et recollim a la porta i et deixem a la terminal amb temps de sobres.',
-  'airport.badge': 'Girona · Barcelona · Perpinyà', 'airport.badgeSub': 'Aeroports de referència (a confirmar)', 'airport.cta': 'Descobrir el servei',
+  'airport.badge': 'Girona · Barcelona · Perpinyà', 'airport.badgeSub': "Trasllats a l’aeroport les 24 h", 'airport.cta': 'Descobrir el servei',
 
   'pricing.eyebrow': 'Tarifes', 'pricing.title': 'Preus clars des del primer moment.', 'pricing.text': "Apliquem les tarifes oficials del taxi: el preu el marca el taxímetre homologat del vehicle.",
   'pricing.official': 'Tarifa oficial', 'pricing.officialText': 'Trajectes urbans i interurbans amb taxímetre.', 'pricing.closed': "Tarifes regulades", 'pricing.closedText': "Preus aprovats per l’administració, iguals per a tots els clients.",
@@ -132,4 +132,22 @@ export default {
   "review.errText": "Escriu almenys 10 caràcters.",
   "review.errRef": "Format de referència no vàlid (ex. TS-261223-AB12C).",
   "review.errTooMany": "Has enviat diverses opinions seguides. Torna-ho a provar més tard.",
+  "about.years": "anys\nd’experiència",
+  // Welcome popup and fare table (Dec 2026)
+  "popup.title": "Necessites un taxi?",
+  "popup.text": "Truca’ns ara i reserva el teu taxi",
+  "popup.book": "Reserva en 1 minut",
+  "popup.close": "Tanca",
+  "prices.approx": "Aprox.",
+  "prices.seeAll": "Veure totes les tarifes",
+  "prices.title": "Tarifes aproximades",
+  "prices.from": "Des de {place}",
+  "prices.search": "Cerca destinació…",
+  "prices.destination": "Destinació",
+  "prices.day": "Dilluns a divendres",
+  "prices.dayHours": "08:00 – 20:00",
+  "prices.night": "Nits i festius",
+  "prices.nightHours": "20:00 – 08:00 · caps de setmana",
+  "prices.note": "Preus orientatius per trajecte i vehicle. Peatges i suplements no inclosos. L’import final és el que marca el taxímetre.",
+  "prices.noResults": "No hi ha tarifes per a aquesta cerca. Truca’ns i et donem preu.",
 };

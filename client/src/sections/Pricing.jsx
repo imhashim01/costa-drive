@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { ArrowRight, FileText, Gauge, MapPin, Navigation, Receipt } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { ArrowRight, FileText, Gauge, MapPin, Moon, Navigation, Receipt, Search, Sun } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { DemoBadge, Reveal, SectionHeading } from '../components/ui/Media.jsx';
@@ -47,7 +47,12 @@ function RoutesCard() {
                   </span>
                 </span>
                 <span className="ml-6 text-[14px] font-semibold text-muted @lg:ml-0">
-                  {meter ? t('pricing.meter') : r.fixedFare != null ? <span className="text-[17px] font-extrabold text-navy">{formatMoney(r.fixedFare, pricing.currency, lang)}</span> : t('common.priceOnRequest')}
+                  {r.fixedFare != null ? (
+                    <span className="block leading-tight">
+                      {meter && <span className="block text-[11.5px] font-bold tracking-wide uppercase">{t('prices.approx')}</span>}
+                      <span className="text-[17px] font-extrabold text-navy">{formatMoney(r.fixedFare, pricing.currency, lang)}</span>
+                    </span>
+                  ) : meter ? t('pricing.meter') : t('common.priceOnRequest')}
                 </span>
                 <span className="ml-auto rounded-full bg-navy px-4 py-2.5 text-[13px] font-bold whitespace-nowrap text-white transition group-hover:bg-gold group-hover:text-navy">
                   {meter || r.fixedFare != null ? t('common.bookNow') : t('common.requestQuote')}
@@ -57,7 +62,82 @@ function RoutesCard() {
           ))}
         </ul>
       )}
+      {(pricing?.routes || []).some((r) => r.fixedFare != null) && (
+        <Link to="/tarifas#tabla-tarifas" className="mx-4 mt-1 mb-3 flex items-center justify-center gap-2 rounded-2xl border border-line py-3.5 text-[14.5px] font-bold text-navy transition hover:bg-mist sm:mx-5">
+          {t('prices.seeAll')} <ArrowRight className="size-4" aria-hidden="true" />
+        </Link>
+      )}
     </Reveal>
+  );
+}
+
+/**
+ * Full list of approximate fares from Empuriabrava (Admin → Tarifas → Rutas). Two prices per
+ * destination: weekdays 08:00–20:00 and nights / weekends / holidays. Searchable.
+ */
+export function FareTable() {
+  const { t, lang } = useI18n();
+  const { pricing } = useSiteData();
+  const [q, setQ] = useState('');
+  const routes = (pricing?.routes || []).filter((r) => r.fixedFare != null);
+  if (!routes.length) return null;
+  const norm = (s) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const shown = q.trim() ? routes.filter((r) => norm(`${r.destination} ${r.origin}`).includes(norm(q.trim()))) : routes;
+  const money = (n) => (n == null ? '—' : formatMoney(n, pricing.currency, lang));
+  const origins = [...new Set(routes.map((r) => r.origin))];
+  return (
+    <section id="tabla-tarifas" className="scroll-mt-24 bg-white pb-16 md:pb-24">
+      <div className="container-x max-w-4xl">
+        <div className="mb-6 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <h2 className="text-[28px] font-extrabold tracking-tight text-navy md:text-[34px]">{t('prices.title')}</h2>
+            {origins.length === 1 && <p className="mt-1 text-muted">{t('prices.from', { place: origins[0] })}</p>}
+          </div>
+          <label className="relative block sm:w-72">
+            <span className="sr-only">{t('prices.search')}</span>
+            <Search className="pointer-events-none absolute top-1/2 left-4 size-[18px] -translate-y-1/2 text-navy/40" aria-hidden="true" />
+            <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder={t('prices.search')} className="h-12 w-full rounded-full border border-line bg-white pr-4 pl-11 text-[16px] text-navy outline-none focus:border-navy focus:ring-4 focus:ring-gold/25" />
+          </label>
+        </div>
+        <div className="overflow-hidden rounded-[24px] ring-1 ring-line">
+          <table className="w-full text-left">
+            <caption className="sr-only">{t('prices.title')}</caption>
+            <thead className="bg-navy text-white">
+              <tr>
+                <th scope="col" className="px-4 py-4 text-[13px] font-bold tracking-wide uppercase sm:px-6">{t('prices.destination')}</th>
+                <th scope="col" className="px-2 py-4 text-right text-[12px] font-bold sm:px-4 sm:text-[13px]">
+                  <span className="inline-flex items-center gap-1.5 text-gold"><Sun className="size-4" aria-hidden="true" />{t('prices.day')}</span>
+                  <span className="block font-semibold text-white/70">{t('prices.dayHours')}</span>
+                </th>
+                <th scope="col" className="px-4 py-4 text-right text-[12px] font-bold sm:px-6 sm:text-[13px]">
+                  <span className="inline-flex items-center gap-1.5 text-gold"><Moon className="size-4" aria-hidden="true" />{t('prices.night')}</span>
+                  <span className="block font-semibold text-white/70">{t('prices.nightHours')}</span>
+                </th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-line">
+              {shown.map((r) => (
+                <tr key={r.id} className="odd:bg-mist/50">
+                  <th scope="row" className="px-4 py-3.5 text-[15.5px] font-semibold text-navy sm:px-6">
+                    <Link to={`/reservar?${new URLSearchParams({ pickup: r.origin, destination: r.destination })}`} className="hover:underline">
+                      {r.destination}
+                    </Link>
+                  </th>
+                  <td className="px-2 py-3.5 text-right text-[15.5px] font-extrabold text-navy tabular-nums sm:px-4">{money(r.fixedFare)}</td>
+                  <td className="px-4 py-3.5 text-right text-[15.5px] font-extrabold text-navy tabular-nums sm:px-6">{money(r.fareNight)}</td>
+                </tr>
+              ))}
+              {!shown.length && (
+                <tr>
+                  <td colSpan={3} className="px-6 py-8 text-center text-muted">{t('prices.noResults')}</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+        <p className="mt-4 text-[13.5px] text-muted">{t('prices.note')}</p>
+      </div>
+    </section>
   );
 }
 

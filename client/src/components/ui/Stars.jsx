@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { Link } from 'react-router-dom';
 import { Star } from 'lucide-react';
 
 /** Read-only stars, e.g. 4.6 → four full stars and a 60 % star. `value` null = outlined stars. */
@@ -45,5 +46,33 @@ export function StarInput({ value, onChange, label, labels, error }) {
         </p>
       )}
     </fieldset>
+  );
+}
+
+/**
+ * Which rating to show at the top of the site. Uses the business's Google rating when the owner has
+ * entered it (Admin → Ajustes → Redes sociales); otherwise approved reviews from this website.
+ * Returns null when there is no real rating yet — the site never shows invented numbers.
+ */
+export function displayRating(settings, reviews) {
+  const g = settings?.googleReviews;
+  if (g?.rating >= 1 && g?.count > 0) return { average: g.rating, count: g.count, source: 'google', url: settings?.social?.google || '' };
+  if (reviews?.count > 0) return { average: reviews.average, count: reviews.count, source: 'site' };
+  return null;
+}
+
+/** Google rating → opens the Google profile; website reviews → jumps to the reviews section. */
+export function RatingLink({ rating, className, children }) {
+  if (rating.source === 'google' && rating.url) {
+    return (
+      <a href={rating.url} target="_blank" rel="noreferrer" className={className}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link to="/#opiniones" onClick={() => document.getElementById('opiniones')?.scrollIntoView({ behavior: 'smooth' })} className={className}>
+      {children}
+    </Link>
   );
 }

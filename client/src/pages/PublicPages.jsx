@@ -8,7 +8,7 @@ import { PageHero } from '../layouts/PublicLayout.jsx';
 import { Hero } from '../sections/Hero.jsx';
 import { QuickBooking } from '../sections/QuickBooking.jsx';
 import { AirportFeature, ServicesGrid } from '../sections/Services.jsx';
-import { FareEstimator, PricingSection } from '../sections/Pricing.jsx';
+import { FareEstimator, FareTable, PricingSection } from '../sections/Pricing.jsx';
 import { FleetSection } from '../sections/Fleet.jsx';
 import { AboutSection, DestinationsSection, TestimonialsSection, ZonesSection } from '../sections/About.jsx';
 import { BookingCta, ContactSection } from '../sections/Contact.jsx';
@@ -182,6 +182,7 @@ export function PricingPage() {
           )}
         </div>
       </section>
+      <FareTable />
       <PricingSection withHeading={false} />
       <BookingCta />
     </>

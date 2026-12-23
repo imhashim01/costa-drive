@@ -39,6 +39,7 @@ export const routeSchema = z.object({
   destination: trimmed(200, 2),
   vehicleCategory: z.enum([...VEHICLE_CATEGORIES, 'any']).default('any'),
   fixedFare: nullableMoney,
+  fareNight: nullableMoney,
   bidirectional: z.boolean().default(true),
   featured: z.boolean().default(false),
   active: z.boolean().default(true),
@@ -136,6 +137,7 @@ export const settingsSchema = z
       .object({
         brandName: trimmed(60, 1),
         tagline: trimmed(60),
+        yearsExperience: z.coerce.number().int().min(0).max(100).nullable(),
         legalName: trimmed(160),
         taxId: trimmed(30),
         registryInfo: trimmed(300),
@@ -156,6 +158,12 @@ export const settingsSchema = z
       })
       .partial(),
     social: z.object({ instagram: httpUrl, facebook: httpUrl, tripadvisor: httpUrl, google: httpUrl }).partial(),
+    googleReviews: z
+      .object({
+        rating: z.coerce.number().min(1, 'Entre 1 y 5').max(5, 'Entre 1 y 5').multipleOf(0.1, 'Un decimal como máximo').nullable(),
+        count: z.coerce.number().int('Número entero').min(0).max(1_000_000).nullable(),
+      })
+      .partial(),
     hero: z
       .object({
         eyebrow: localized(80),

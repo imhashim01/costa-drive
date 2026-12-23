@@ -10,7 +10,8 @@ const routeSchema = new mongoose.Schema(
     originKey: { type: String, index: true },
     destinationKey: { type: String, index: true },
     vehicleCategory: { type: String, enum: [...VEHICLE_CATEGORIES, 'any'], default: 'any' },
-    fixedFare: { type: Number, min: 0, default: null },
+    fixedFare: { type: Number, min: 0, default: null }, // weekdays 08:00–20:00
+    fareNight: { type: Number, min: 0, default: null }, // nights 20:00–08:00, weekends and holidays
     bidirectional: { type: Boolean, default: true },
     featured: { type: Boolean, default: false }, // shown in "Rutas frecuentes"
     active: { type: Boolean, default: true },

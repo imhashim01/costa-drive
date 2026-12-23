@@ -6,6 +6,7 @@ import { Footer } from './Footer.jsx';
 import { useI18n } from '../i18n/index.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { WhatsAppIcon } from '../components/ui/Icon.jsx';
+import { WelcomePopup } from '../components/WelcomePopup.jsx';
 import { phoneLabel, telHref, whatsappHref } from '../utils/contact.js';
 
 /**
@@ -66,10 +67,16 @@ function FloatingContact() {
 }
 
 function ScrollToTop() {
-  const { pathname } = useLocation();
+  const { pathname, hash } = useLocation();
   useEffect(() => {
+    // Links like /tarifas#tabla-tarifas or /#opiniones go to that section; otherwise start at the top.
+    if (hash) {
+      const id = setTimeout(() => document.getElementById(decodeURIComponent(hash.slice(1)))?.scrollIntoView({ behavior: 'smooth' }), 150);
+      return () => clearTimeout(id);
+    }
     window.scrollTo(0, 0);
-  }, [pathname]);
+    return undefined;
+  }, [pathname, hash]);
   return null;
 }
 
@@ -86,6 +93,7 @@ export function PublicLayout() {
       <Footer />
       <FloatingContact />
       <MobileActionBar />
+      <WelcomePopup />
     </>
   );
 }

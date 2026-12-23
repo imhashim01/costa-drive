@@ -1,16 +1,15 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { Link } from 'react-router-dom';
 import { ArrowRight, Clock, Phone } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Icon } from '../components/ui/Icon.jsx';
 import { SmartImage } from '../components/ui/Media.jsx';
-import { Stars } from '../components/ui/Stars.jsx';
+import { RatingLink, Stars, displayRating } from '../components/ui/Stars.jsx';
 import { telHref } from '../utils/contact.js';
 
 const fallbackHero = {
-  eyebrow: { es: 'Servicio de taxi · Costa Brava' },
+  eyebrow: { es: 'Servicio de taxi · Empuriabrava' },
   titleStart: { es: 'Servicio de taxi en' },
   titleHighlight: { es: 'la Costa Brava' },
   titleEnd: { es: '' },
@@ -21,9 +20,9 @@ export function Hero() {
   const { t, L, lang } = useI18n();
   const { settings, reviews } = useSiteData();
   const reduce = useReducedMotion();
-  const count = reviews?.count || 0;
-  const avg = reviews?.average;
+  const rating = displayRating(settings, reviews);
   const is24h = Boolean(settings?.contact?.available24h);
+  const fmt = (n) => new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
   const hero = settings?.hero?.titleStart?.es ? settings.hero : fallbackHero;
   const highlights = settings?.heroHighlights || [];
   const tel = telHref(settings);
@@ -50,25 +49,28 @@ export function Hero() {
 
       <div className="container-x flex min-h-[86svh] flex-col justify-center pt-32 pb-36 sm:pb-40 lg:min-h-0 lg:pt-[124px] lg:pb-36">
         <div className="max-w-3xl lg:max-w-none">
-          {/* Rating + 24 h card. With no approved reviews yet it invites customers to rate (never invented numbers). */}
-          <motion.div {...fade(0)} className="mb-6 flex w-fit max-w-full items-stretch overflow-hidden rounded-2xl bg-white text-navy shadow-float">
-            <Link to={count ? '/#opiniones' : '/valorar'} onClick={() => count && document.getElementById('opiniones')?.scrollIntoView({ behavior: 'smooth' })} className="flex items-center gap-2.5 px-4 py-3 transition hover:bg-mist sm:px-5">
-              <Stars value={count ? avg : null} label={count ? t('reviews.ratingLabel', { avg }) : ''} />
-              {count ? (
-                <span className="text-[15px] font-extrabold whitespace-nowrap">
-                  {new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(avg)}{' '}
-                  <span className="text-[13px] font-semibold text-muted">{t(count === 1 ? 'reviews.countOne' : 'reviews.count', { n: count })}</span>
-                </span>
-              ) : (
-                <span className="text-[14px] font-bold whitespace-nowrap">{t('reviews.rateUs')}</span>
+          {/* Rating + 24 h card (like the reference site). Real figures only: the business's Google rating
+              entered in Admin → Ajustes, or else approved reviews from this website. Nothing is invented. */}
+          {(rating || is24h) && (
+            <motion.div {...fade(0)} className="mb-6 flex w-fit max-w-full items-stretch overflow-hidden rounded-2xl bg-white text-navy shadow-float">
+              {rating && (
+                <RatingLink rating={rating} className="flex items-center gap-1.5 px-3 py-2.5 transition hover:bg-mist sm:gap-2.5 sm:px-5 sm:py-3">
+                  <Stars value={rating.average} size="size-3.5 sm:size-4" label={t('reviews.ratingLabel', { avg: fmt(rating.average) })} />
+                  <span className="text-[14px] font-extrabold whitespace-nowrap sm:text-[15px]">
+                    {fmt(rating.average)}{' '}
+                    {/* Phones: "4,8 (126)" to fit; larger screens: "4,8 126 opiniones". */}
+                    <span className="text-[12.5px] font-semibold text-muted sm:hidden" aria-hidden="true">({new Intl.NumberFormat(lang).format(rating.count)})</span>
+                    <span className="text-[13px] font-semibold text-muted max-sm:sr-only">{t(rating.count === 1 ? 'reviews.countOne' : 'reviews.count', { n: new Intl.NumberFormat(lang).format(rating.count) })}</span>
+                  </span>
+                </RatingLink>
               )}
-            </Link>
-            {is24h && (
-              <span className="flex items-center gap-2 border-l border-line px-4 py-3 text-[14.5px] font-extrabold whitespace-nowrap sm:px-5">
-                <Clock className="size-[18px] text-gold-600" aria-hidden="true" /> {t('hero.service24')}
-              </span>
-            )}
-          </motion.div>
+              {is24h && (
+                <span className={`flex items-center gap-1.5 px-3 py-2.5 text-[13.5px] font-extrabold whitespace-nowrap sm:gap-2 sm:px-5 sm:py-3 sm:text-[14.5px] ${rating ? 'border-l border-line' : ''}`}>
+                  <Clock className="size-4 text-gold-600 sm:size-[18px]" aria-hidden="true" /> {t('hero.service24')}
+                </span>
+              )}
+            </motion.div>
+          )}
           <motion.p {...fade(0)} className="mb-7 hidden items-center gap-2.5 rounded-full border border-white/15 lg:inline-flex bg-white/[0.08] py-1.5 pr-4 pl-2.5 text-[12px] font-bold tracking-[0.12em] text-white/90 uppercase backdrop-blur-md">
             <span className="relative flex size-2">
               <span className="absolute inline-flex size-full animate-ping rounded-full bg-gold opacity-60" />

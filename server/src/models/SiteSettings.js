@@ -32,7 +32,8 @@ const siteSettingsSchema = new mongoose.Schema(
     key: { type: String, default: 'default', unique: true },
     company: {
       brandName: { type: String, default: 'Taxi Selva', maxlength: 60 },
-      tagline: { type: String, default: '', maxlength: 60 }, // small line under the logo, e.g. "Empuriabrava"
+      tagline: { type: String, default: '', maxlength: 60 },
+      yearsExperience: { type: Number, min: 0, max: 100, default: null }, // e.g. 15 → "15 años de experiencia" // small line under the logo, e.g. "Empuriabrava"
       legalName: { type: String, default: '', maxlength: 160 },
       taxId: { type: String, default: '', maxlength: 30 }, // NIF/CIF
       registryInfo: { type: String, default: '', maxlength: 300 },
@@ -54,6 +55,11 @@ const siteSettingsSchema = new mongoose.Schema(
       facebook: { type: String, default: '' },
       tripadvisor: { type: String, default: '' },
       google: { type: String, default: '' },
+    },
+    // The business's REAL rating on its Google profile, typed in by the owner (link = social.google).
+    googleReviews: {
+      rating: { type: Number, min: 1, max: 5, default: null },
+      count: { type: Number, min: 0, default: null },
     },
     hero: {
       eyebrow: { type: localizedString({ maxlength: 80 }), default: () => ({}) },

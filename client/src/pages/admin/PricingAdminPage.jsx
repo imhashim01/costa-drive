@@ -144,6 +144,7 @@ function RoutesCard() {
       destination: editing.destination,
       vehicleCategory: editing.vehicleCategory,
       fixedFare: money(editing.fixedFare),
+      fareNight: money(editing.fareNight),
       bidirectional: Boolean(editing.bidirectional),
       featured: Boolean(editing.featured),
       active: Boolean(editing.active),
@@ -165,7 +166,7 @@ function RoutesCard() {
   };
 
   return (
-    <Card title="Rutas con precio fijo" actions={<Button variant="navy" className="!min-h-10 !px-4 !text-[14px]" onClick={() => { setErrors({}); setEditing({ origin: '', destination: '', vehicleCategory: 'any', fixedFare: '', bidirectional: true, featured: false, active: true, sortOrder: 0 }); }}><Plus className="size-4" aria-hidden="true" /> Añadir ruta</Button>}>
+    <Card title="Tarifas por destino (tabla de la web)" actions={<Button variant="navy" className="!min-h-10 !px-4 !text-[14px]" onClick={() => { setErrors({}); setEditing({ origin: '', destination: '', vehicleCategory: 'any', fixedFare: '', fareNight: '', bidirectional: true, featured: false, active: true, sortOrder: 0 }); }}><Plus className="size-4" aria-hidden="true" /> Añadir ruta</Button>}>
       <DemoNotice show={state.items.some((r) => r.isDemo)}>Rutas de demostración sin precio. Introduce los precios reales confirmados por el cliente o elimínalas.</DemoNotice>
       <p className="mb-4 text-[14px] text-muted">Las rutas tienen prioridad sobre las estimaciones. Sin precio = «precio a consultar». Las rutas «destacadas» aparecen en la sección Tarifas de la web. El origen/destino debe escribirse igual que en los lugares para que coincida con lo que eligen los clientes.</p>
       {state.loading ? (
@@ -191,10 +192,10 @@ function RoutesCard() {
                 <tr key={r.id}>
                   <td className="py-3 pr-3 font-semibold text-navy">{r.origin} {r.bidirectional ? '⇄' : '→'} {r.destination}{r.isDemo && <span className="ml-2 rounded-full bg-gold-100 px-2 py-0.5 text-[11px]">DEMO</span>}</td>
                   <td className="py-3 pr-3">{CATS[r.vehicleCategory]}</td>
-                  <td className="py-3 pr-3">{r.fixedFare != null ? formatMoney(r.fixedFare) : <span className="text-muted">A consultar</span>}</td>
+                  <td className="py-3 pr-3">{r.fixedFare != null ? formatMoney(r.fixedFare) : <span className="text-muted">A consultar</span>}{r.fareNight != null && <span className="block text-[12.5px] text-muted">Noche/finde: {formatMoney(r.fareNight)}</span>}</td>
                   <td className="py-3 pr-3 text-[12.5px]">{r.active ? 'Activa' : 'Inactiva'}{r.featured && ' · Destacada'}</td>
                   <td className="py-3 text-right whitespace-nowrap">
-                    <button type="button" aria-label="Editar ruta" onClick={() => { setErrors({}); setEditing({ ...r, fixedFare: r.fixedFare ?? '' }); }} className="inline-grid size-9 place-items-center rounded-full hover:bg-mist"><Pencil className="size-4" aria-hidden="true" /></button>
+                    <button type="button" aria-label="Editar ruta" onClick={() => { setErrors({}); setEditing({ ...r, fixedFare: r.fixedFare ?? '', fareNight: r.fareNight ?? '' }); }} className="inline-grid size-9 place-items-center rounded-full hover:bg-mist"><Pencil className="size-4" aria-hidden="true" /></button>
                     <button type="button" aria-label="Eliminar ruta" onClick={() => setToDelete(r)} className="inline-grid size-9 place-items-center rounded-full text-red-600 hover:bg-red-50"><Trash2 className="size-4" aria-hidden="true" /></button>
                   </td>
                 </tr>
@@ -212,7 +213,8 @@ function RoutesCard() {
             <SelectField label="Vehículo" value={editing.vehicleCategory} onChange={(e) => setEditing({ ...editing, vehicleCategory: e.target.value })}>
               {Object.entries(CATS).map(([k, l]) => <option key={k} value={k}>{l}</option>)}
             </SelectField>
-            <TextField label="Precio fijo por trayecto (€)" type="number" min={0} step="0.01" value={editing.fixedFare} onChange={(e) => setEditing({ ...editing, fixedFare: e.target.value })} error={errors.fixedFare} hint="Vacío = precio a consultar." />
+            <TextField label="Precio lunes a viernes 08:00–20:00 (€)" type="number" min={0} step="0.01" value={editing.fixedFare} onChange={(e) => setEditing({ ...editing, fixedFare: e.target.value })} error={errors.fixedFare} hint="Vacío = precio a consultar." />
+            <TextField label="Precio noches 20:00–08:00, fines de semana y festivos (€)" type="number" min={0} step="0.01" value={editing.fareNight} onChange={(e) => setEditing({ ...editing, fareNight: e.target.value })} error={errors.fareNight} hint="Opcional." />
             <Toggle label="Válida en ambos sentidos" checked={editing.bidirectional} onChange={(bidirectional) => setEditing({ ...editing, bidirectional })} />
             <Toggle label="Destacada en la web" checked={editing.featured} onChange={(featured) => setEditing({ ...editing, featured })} />
             <Toggle label="Activa" checked={editing.active} onChange={(active) => setEditing({ ...editing, active })} />

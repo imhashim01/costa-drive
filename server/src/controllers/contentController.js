@@ -35,6 +35,7 @@ async function pricingData() {
       destination: r.destination,
       vehicleCategory: r.vehicleCategory,
       fixedFare: r.fixedFare,
+      fareNight: r.fareNight,
       featured: r.featured,
       isDemo: r.isDemo,
     })),
