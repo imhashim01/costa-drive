@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { assetUrl } from '../../config/site.js';
-import { WEBP_IMAGES } from '../../config/webpImages.js';
+import { IMAGES_VERSION, WEBP_IMAGES } from '../../config/webpImages.js';
 
 /**
  * Image with the prototype's navy/gold gradient fallback: if the photo is missing or fails,
@@ -9,9 +9,11 @@ import { WEBP_IMAGES } from '../../config/webpImages.js';
  */
 export function SmartImage({ src, alt = '', className = '', wrapperClassName = '', eager = false, ...props }) {
   const [state, setState] = useState(src ? 'loading' : 'error');
-  const url = assetUrl(src);
+  // Site photos (/images/…) carry a version number: replacing a photo never leaves visitors with an old saved copy.
+  const v = (u) => (u && src?.startsWith('/images/') ? `${u}?v=${IMAGES_VERSION}` : u);
+  const url = v(assetUrl(src));
   // Site photos have a ~50% smaller WebP copy (less data transfer); other browsers get the JPG.
-  const webp = WEBP_IMAGES.has(src) ? assetUrl(src.replace(/\.jpe?g$/i, '.webp')) : null;
+  const webp = WEBP_IMAGES.has(src) ? v(assetUrl(src.replace(/\.jpe?g$/i, '.webp'))) : null;
   // Don't add `relative` when the caller positions the wrapper absolutely: with both classes the
   // winner depends on CSS order, and a `relative` wrapper without height collapses to 0 px.
   const position = /(^|\s)!?(absolute|fixed)(\s|$)/.test(wrapperClassName) ? '' : 'relative';

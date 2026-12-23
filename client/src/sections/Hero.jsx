@@ -40,7 +40,7 @@ export function Hero() {
           alt=""
           eager
           wrapperClassName="size-full"
-          className="animate-kenburns object-[58%_center] lg:!left-[14%] lg:!w-[118%] lg:max-w-none lg:[mask-image:linear-gradient(to_right,transparent,black_25%)]"
+          className="animate-kenburns object-[58%_center] lg:object-[58%_88%] lg:!left-[14%] lg:!w-[118%] lg:max-w-none lg:[mask-image:linear-gradient(to_right,transparent,black_25%)]"
         />
       </div>
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-navy via-navy/75 to-navy/10 lg:via-navy/55" />
