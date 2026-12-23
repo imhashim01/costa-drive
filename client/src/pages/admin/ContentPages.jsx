@@ -246,16 +246,27 @@ export function TestimonialsAdminPage() {
   return (
     <CrudPage
       title="Opiniones"
-      subtitle="Publica solo opiniones reales de clientes, con su permiso. Las de demostración se muestran etiquetadas como tales."
+      subtitle="Los clientes dejan su opinión en /valorar (puedes enviarles ese enlace por WhatsApp). Llegan ocultas: revísalas y pulsa «Oculta» para publicarlas. Solo las publicadas cuentan para las estrellas de la web."
       resource={adminApi.testimonials}
       empty="Todavía no hay opiniones."
       itemLabel={(t) => t.authorName}
-      newItem={() => ({ authorName: '', context: '', quote: '', source: '', verified: false, published: false, sortOrder: 99 })}
-      toBody={(t) => clean(t, ['authorName', 'context', 'quote', 'source', 'verified', 'published', 'sortOrder'])}
+      newItem={() => ({ authorName: '', context: '', quote: '', rating: 5, source: '', verified: false, published: false, sortOrder: 99 })}
+      toBody={(t) => ({ ...clean(t, ['authorName', 'context', 'quote', 'source', 'verified', 'published', 'sortOrder']), rating: t.rating ? Number(t.rating) : null })}
       renderRow={(t, toggle) => (
         <div className="flex flex-wrap items-center gap-3">
           <div className="min-w-0 flex-1">
-            <p className="font-extrabold text-navy">{t.authorName} {t.isDemo && <span className="ml-1 rounded-full bg-gold-100 px-2 py-0.5 text-[11px]">DEMO</span>} {t.verified && <span className="ml-1 rounded-full bg-sky-100 px-2 py-0.5 text-[11px] text-sky-800">Verificada</span>}</p>
+            <p className="font-extrabold text-navy">
+              {t.authorName}{' '}
+              {t.rating ? <span className="ml-1 text-gold-600" aria-label={`${t.rating} estrellas`}>{'★'.repeat(t.rating)}<span className="text-navy/20">{'★'.repeat(5 - t.rating)}</span></span> : null}
+              {t.origin === 'customer' && !t.published && <span className="ml-2 rounded-full bg-gold-100 px-2 py-0.5 text-[11px]">Nueva de un cliente · revisar</span>}
+              {t.isDemo && <span className="ml-1 rounded-full bg-gold-100 px-2 py-0.5 text-[11px]">DEMO</span>}{' '}
+              {t.verified && <span className="ml-1 rounded-full bg-sky-100 px-2 py-0.5 text-[11px] text-sky-800">Viaje verificado</span>}
+            </p>
+            {(t.context || t.bookingReference || t.createdAt) && (
+              <p className="text-[12.5px] text-muted">
+                {[t.context, t.bookingReference && `Reserva ${t.bookingReference}`, t.createdAt && new Date(t.createdAt).toLocaleDateString('es-ES')].filter(Boolean).join(' · ')}
+              </p>
+            )}
             <p className="line-clamp-2 text-[13.5px] text-muted">“{t.quote}”</p>
           </div>
           <ActiveBadge on={t.published} onClick={() => toggle(t, 'published')} labels={['Publicada', 'Oculta']} />
@@ -266,8 +277,14 @@ export function TestimonialsAdminPage() {
           <TextField label="Nombre del cliente (o iniciales)" value={t.authorName} onChange={(e) => set({ authorName: e.target.value })} error={errors.authorName} />
           <TextField label="Contexto (ej. Traslado al aeropuerto)" value={t.context} onChange={(e) => set({ context: e.target.value })} />
           <TextField label="Opinión" as="textarea" rows={4} maxLength={600} value={t.quote} onChange={(e) => set({ quote: e.target.value })} error={errors.quote} />
+          <SelectField label="Estrellas" value={t.rating ?? ''} onChange={(e) => set({ rating: e.target.value ? Number(e.target.value) : null })} error={errors.rating}>
+            <option value="">Sin estrellas</option>
+            {[5, 4, 3, 2, 1].map((n) => (
+              <option key={n} value={n}>{'★'.repeat(n)} ({n})</option>
+            ))}
+          </SelectField>
           <TextField label="Fuente (ej. Google, email)" value={t.source} onChange={(e) => set({ source: e.target.value })} />
-          <Toggle label="Opinión verificada" hint="Marca solo si puedes demostrar que procede de un cliente real." checked={t.verified} onChange={(verified) => set({ verified })} />
+          <Toggle label="Opinión verificada" hint="Se marca sola si el cliente indicó la referencia de un viaje completado. Márcala tú solo si puedes demostrar que es un cliente real." checked={t.verified} onChange={(verified) => set({ verified })} />
           <Toggle label="Publicar en la web" checked={t.published} onChange={(published) => set({ published })} />
         </div>
       )}

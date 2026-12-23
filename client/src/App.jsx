@@ -9,6 +9,7 @@ import { PublicLayout } from './layouts/PublicLayout.jsx';
 import { AboutPage, ContactPage, FleetPage, HomePage, NotFoundPage, PricingPage, ServiceDetailPage, ServicesPage } from './pages/PublicPages.jsx';
 import { BookingPage } from './pages/BookingPage.jsx';
 import { BookingConfirmationPage } from './pages/BookingConfirmationPage.jsx';
+import { ReviewPage } from './pages/ReviewPage.jsx';
 import { CookiesPage, LegalNoticePage, PrivacyPage } from './pages/LegalPages.jsx';
 
 // The admin area is a separate chunk: public visitors never download it.
@@ -70,6 +71,7 @@ const router = createBrowserRouter([
       { path: '/contacto', element: <ContactPage /> },
       { path: '/reservar', element: <BookingPage /> },
       { path: '/reserva/confirmacion', element: <BookingConfirmationPage /> },
+      { path: '/valorar', element: <ReviewPage /> },
       { path: '/privacidad', element: <PrivacyPage /> },
       { path: '/cookies', element: <CookiesPage /> },
       { path: '/aviso-legal', element: <LegalNoticePage /> },

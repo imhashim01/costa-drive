@@ -1,6 +1,8 @@
 import { api } from './api.js';
 
 export const publicApi = {
+  /** Customer review from /valorar (saved hidden until approved). */
+  submitReview: (body) => api.post('/reviews', body).then((r) => r.data),
   /** All public content in one CDN-cached request (settings, services, vehicles, pricing, testimonials). */
   site: () => api.get('/site').then((r) => r.data),
   settings: () => api.get('/settings').then((r) => r.data.settings),

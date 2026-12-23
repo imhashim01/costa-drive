@@ -50,7 +50,7 @@ function CookieBanner({ show, onAccept, onReject, onConfigure }) {
   const { t } = useI18n();
   if (!show) return null;
   return (
-    <div role="region" aria-label={t('cookies.title')} className="fixed inset-x-3 bottom-3 z-[70] sm:inset-x-auto sm:left-6 sm:bottom-6 sm:max-w-md">
+    <div role="region" aria-label={t('cookies.title')} className="fixed inset-x-3 bottom-[calc(76px+env(safe-area-inset-bottom))] z-[70] sm:inset-x-auto sm:left-6 lg:bottom-6 sm:max-w-md">
       <div className="rounded-[20px] bg-white p-5 shadow-float ring-1 ring-line">
         <p className="flex items-center gap-2 font-extrabold text-navy">
           <Cookie className="size-5 text-gold-600" aria-hidden="true" /> {t('cookies.title')}

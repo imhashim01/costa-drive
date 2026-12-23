@@ -60,7 +60,7 @@ export function SettingsAdminPage() {
     setBusy(true);
     setErrors({});
     const body = {
-      company: { brandName: s.company.brandName, legalName: s.company.legalName, taxId: s.company.taxId, registryInfo: s.company.registryInfo, licenseInfo: s.company.licenseInfo, address: s.company.address, logo: s.company.logo || '' },
+      company: { brandName: s.company.brandName, tagline: s.company.tagline || '', legalName: s.company.legalName, taxId: s.company.taxId, registryInfo: s.company.registryInfo, licenseInfo: s.company.licenseInfo, address: s.company.address, logo: s.company.logo || '' },
       contact: { ...s.contact, openingHours: L5(s.contact.openingHours) },
       social: s.social,
       hero: { eyebrow: L5(s.hero.eyebrow), titleStart: L5(s.hero.titleStart), titleHighlight: L5(s.hero.titleHighlight), titleEnd: L5(s.hero.titleEnd), subtitle: L5(s.hero.subtitle), image: s.hero.image || '' },
@@ -102,6 +102,7 @@ export function SettingsAdminPage() {
         <Card title="Datos de la empresa (aviso legal)">
           <div className="grid gap-4 sm:grid-cols-2">
             <TextField label="Nombre comercial" value={s.company.brandName} onChange={setIn('company', 'brandName')} error={errors['company.brandName']} />
+            <TextField label="Texto bajo el logo (ej. Empuriabrava)" value={s.company.tagline || ''} onChange={setIn('company', 'tagline')} error={errors['company.tagline']} maxLength={60} />
             <TextField label="Razón social" value={s.company.legalName} onChange={setIn('company', 'legalName')} />
             <TextField label="NIF / CIF" value={s.company.taxId} onChange={setIn('company', 'taxId')} />
             <TextField label="Licencia / autorización de transporte" value={s.company.licenseInfo} onChange={setIn('company', 'licenseInfo')} />

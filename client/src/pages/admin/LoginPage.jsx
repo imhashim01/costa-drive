@@ -34,7 +34,7 @@ export function LoginPage() {
 
   return (
     <div className="grid min-h-svh place-items-center bg-navy px-4">
-      <title>Acceso · Panel COSTA DRIVE</title>
+      <title>Acceso · Panel Taxi Selva</title>
       <meta name="robots" content="noindex, nofollow" />
       <div className="w-full max-w-md">
         <div className="mb-8 flex justify-center"><Logo /></div>

@@ -3,7 +3,7 @@ import { Mail, MapPin, Phone } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { useCookieConsent } from '../components/CookieConsent.jsx';
-import { FacebookIcon, InstagramIcon, Logo, WhatsAppIcon } from '../components/ui/Icon.jsx';
+import { DEFAULT_BRAND, FacebookIcon, InstagramIcon, Logo, WhatsAppIcon } from '../components/ui/Icon.jsx';
 import { mailHref, phoneLabel, telHref, whatsappHref } from '../utils/contact.js';
 import { NAV } from './Header.jsx';
 
@@ -16,14 +16,14 @@ export function Footer() {
   const tel = telHref(settings);
   const wa = whatsappHref(settings);
   const mail = mailHref(settings);
-  const brand = settings?.company?.brandName || 'COSTA DRIVE';
+  const brand = settings?.company?.brandName || DEFAULT_BRAND;
   const social = settings?.social || {};
 
   return (
     <footer className="bg-navy text-white">
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_1.3fr] lg:py-20">
         <div>
-          <Logo name={brand} />
+          <Logo name={brand} tagline={settings?.company?.tagline} />
           <p className="mt-5 max-w-xs text-[15px] leading-relaxed text-white/60">{t('footer.text')}</p>
           <div className="mt-6 flex gap-2.5">
             {social.instagram && (
@@ -52,6 +52,9 @@ export function Footer() {
                 <Link to={n.to} className={linkCls}>{t(n.key)}</Link>
               </li>
             ))}
+            <li>
+              <Link to="/valorar" className={linkCls}>{t('reviews.write')}</Link>
+            </li>
           </ul>
         </nav>
 

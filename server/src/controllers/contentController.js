@@ -2,7 +2,8 @@ import { PricingConfig } from '../models/PricingConfig.js';
 import { Route } from '../models/Route.js';
 import { Service } from '../models/Service.js';
 import { SiteSettings } from '../models/SiteSettings.js';
-import { Testimonial } from '../models/Testimonial.js';
+import { Booking } from '../models/Booking.js';
+import { Testimonial, reviewStats } from '../models/Testimonial.js';
 import { Vehicle } from '../models/Vehicle.js';
 import { notFound } from '../utils/errors.js';
 
@@ -16,7 +17,9 @@ const cachePublic = (res) => res.setHeader('Cache-Control', PUBLIC_CACHE);
 
 const servicesData = async () => Service.find({ active: true }).sort({ sortOrder: 1, createdAt: 1 });
 const vehiclesData = async () => Vehicle.find({ active: true }).sort({ sortOrder: 1, createdAt: 1 });
-const testimonialsData = async () => Testimonial.find({ published: true }).sort({ sortOrder: 1, createdAt: -1 }).limit(12);
+// Only approved, real reviews (demo entries are never shown).
+const testimonialsData = async () =>
+  Testimonial.find({ published: true, isDemo: { $ne: true } }).sort({ sortOrder: 1, createdAt: -1 }).limit(12);
 
 async function pricingData() {
   const [config, routes] = await Promise.all([PricingConfig.getSingleton(), Route.find({ active: true }).sort({ sortOrder: 1, createdAt: 1 })]);
@@ -65,7 +68,8 @@ export async function listVehicles(_req, res) {
 
 export async function listTestimonials(_req, res) {
   cachePublic(res);
-  res.json({ items: await testimonialsData() });
+  const [items, stats] = await Promise.all([testimonialsData(), reviewStats()]);
+  res.json({ items, stats });
 }
 
 /** Public pricing info: featured routes and whether estimates are available. Never exposes inactive rules. */
@@ -84,15 +88,31 @@ export async function getSettings(_req, res) {
  * cache refresh, and the CDN serves it to everyone else.
  */
 export async function getSite(_req, res) {
-  const [settings, services, vehicles, pricing, testimonials] = await Promise.all([
+  const [settings, services, vehicles, pricing, testimonials, reviews] = await Promise.all([
     settingsData(),
     servicesData(),
     vehiclesData(),
     pricingData(),
     testimonialsData(),
+    reviewStats(),
   ]);
   cachePublic(res);
-  res.json({ settings, services, vehicles, pricing, testimonials });
+  res.json({ settings, services, vehicles, pricing, testimonials, reviews });
+}
+
+/**
+ * A customer leaves a review from the website. It is saved hidden; the business approves it in
+ * Admin → Opiniones. With the reference of a completed trip it is marked "verified" automatically.
+ */
+export async function submitReview(req, res) {
+  const { website, consent, bookingReference, ...data } = req.body;
+  if (website) return res.status(201).json({ ok: true }); // honeypot filled in: a bot, silently ignored
+  let verified = false;
+  if (bookingReference) {
+    verified = Boolean(await Booking.exists({ reference: bookingReference, status: 'completed' }));
+  }
+  await Testimonial.create({ ...data, bookingReference, verified, origin: 'customer', source: 'Web', published: false });
+  res.status(201).json({ ok: true });
 }
 
 // ---------- Admin CRUD factory ----------

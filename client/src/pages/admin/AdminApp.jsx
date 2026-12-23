@@ -81,7 +81,7 @@ function AdminLayout() {
 
   return (
     <div className="min-h-svh bg-mist">
-      <title>Panel · COSTA DRIVE</title>
+      <title>Panel · Taxi Selva</title>
       <meta name="robots" content="noindex, nofollow" />
       <aside className="fixed inset-y-0 left-0 hidden w-64 bg-navy lg:block">{sidebar}</aside>
       {open && (

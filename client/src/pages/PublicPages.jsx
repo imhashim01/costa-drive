@@ -89,7 +89,7 @@ export function ServiceDetailPage() {
         title={L(s.name)}
         description={L(s.summary)}
         image={s.image || undefined}
-        jsonLd={{ '@context': 'https://schema.org', '@type': 'Service', serviceType: L(s.name), description: L(s.summary), provider: { '@type': 'TaxiService', name: settings?.company?.brandName || 'COSTA DRIVE', url: base }, url: `${base}/servicios/${s.slug}` }}
+        jsonLd={{ '@context': 'https://schema.org', '@type': 'Service', serviceType: L(s.name), description: L(s.summary), provider: { '@type': 'TaxiService', name: settings?.company?.brandName || 'Taxi Selva', url: base }, url: `${base}/servicios/${s.slug}` }}
       />
       <section className="relative isolate overflow-hidden bg-navy pt-36 pb-20 md:pt-44 md:pb-28">
         <div className="absolute inset-0 -z-10">

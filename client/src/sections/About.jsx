@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowRight, ArrowUpRight, Info, MapPin, Quote } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, BadgeCheck, MapPin, PenLine, Quote } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { Icon } from '../components/ui/Icon.jsx';
 import { Reveal, SectionHeading, SmartImage } from '../components/ui/Media.jsx';
 import { Button } from '../components/ui/Button.jsx';
+import { Stars } from '../components/ui/Stars.jsx';
 import { initials } from '../utils/format.js';
 
 export function AboutSection() {
@@ -141,42 +142,63 @@ export function ZonesSection() {
 }
 
 export function TestimonialsSection() {
-  const { t } = useI18n();
-  const { testimonials } = useSiteData();
-  if (!testimonials.length) return null;
-  const hasDemo = testimonials.some((x) => x.isDemo);
+  const { t, lang } = useI18n();
+  const { testimonials, reviews } = useSiteData();
+  const count = reviews?.count || 0;
+  const avg = reviews?.average;
+  const fmt = (n) => new Intl.NumberFormat(lang, { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(n);
   return (
-    <section id="opiniones" className="bg-mist py-20 md:py-28">
+    <section id="opiniones" className="scroll-mt-24 bg-mist py-20 md:py-28">
       <div className="container-x">
         <div className="mb-12 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <SectionHeading eyebrow={t('reviews.eyebrow')} title={t('reviews.title')} />
-          {hasDemo && (
-            <p className="flex max-w-sm items-start gap-2.5 rounded-2xl bg-white px-4 py-3 text-[13.5px] text-muted ring-1 ring-line">
-              <Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" />
-              {t('reviews.demoNote')}
-            </p>
-          )}
+          <div className="flex flex-wrap items-center gap-4">
+            {count > 0 && (
+              <div className="flex items-center gap-3 rounded-2xl bg-white px-5 py-3 ring-1 ring-line">
+                <span className="text-[30px] font-extrabold text-navy">{fmt(avg)}</span>
+                <span>
+                  <Stars value={avg} label={t('reviews.ratingLabel', { avg: fmt(avg) })} />
+                  <span className="block text-[13px] text-muted">{t(count === 1 ? 'reviews.countOne' : 'reviews.count', { n: count })}</span>
+                </span>
+              </div>
+            )}
+            <Button to="/valorar" variant="navy">
+              <PenLine className="size-4" aria-hidden="true" /> {t('reviews.write')}
+            </Button>
+          </div>
         </div>
-        <div className="grid gap-5 md:grid-cols-3">
-          {testimonials.slice(0, 6).map((x) => (
-            <Reveal key={x.id}>
-              <figure className="flex h-full flex-col rounded-[24px] bg-white p-7 ring-1 ring-line transition duration-500 hover:-translate-y-1 hover:shadow-card md:p-8">
-                <div className="flex items-center justify-between">
-                  <Quote className="size-7 text-gold" aria-hidden="true" />
-                  {x.isDemo && <span className="rounded-full bg-mist px-3 py-1 text-[11.5px] font-bold text-muted">{t('common.demo')}</span>}
-                </div>
-                <blockquote className="mt-6 flex-1 text-[17px] leading-relaxed text-navy">“{x.quote}”</blockquote>
-                <figcaption className="mt-7 flex items-center gap-3 border-t border-line pt-5">
-                  <span className="grid size-11 place-items-center rounded-full bg-navy text-[14px] font-extrabold text-gold">{initials(x.authorName)}</span>
-                  <span>
-                    <span className="block font-extrabold text-navy">{x.authorName}</span>
-                    {(x.context || x.source) && <span className="text-[13.5px] text-muted">{[x.context, x.source].filter(Boolean).join(' · ')}</span>}
-                  </span>
-                </figcaption>
-              </figure>
-            </Reveal>
-          ))}
-        </div>
+        {testimonials.length ? (
+          <div className="grid gap-5 md:grid-cols-3">
+            {testimonials.slice(0, 6).map((x) => (
+              <Reveal key={x.id}>
+                <figure className="flex h-full flex-col rounded-[24px] bg-white p-7 ring-1 ring-line transition duration-500 hover:-translate-y-1 hover:shadow-card md:p-8">
+                  <div className="flex items-center justify-between gap-3">
+                    {x.rating ? <Stars value={x.rating} label={t('reviews.ratingLabel', { avg: x.rating })} /> : <Quote className="size-7 text-gold" aria-hidden="true" />}
+                    {x.verified && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11.5px] font-bold text-emerald-700">
+                        <BadgeCheck className="size-3.5" aria-hidden="true" /> {t('reviews.verified')}
+                      </span>
+                    )}
+                  </div>
+                  <blockquote className="mt-5 flex-1 text-[17px] leading-relaxed text-navy">“{x.quote}”</blockquote>
+                  <figcaption className="mt-7 flex items-center gap-3 border-t border-line pt-5">
+                    <span className="grid size-11 place-items-center rounded-full bg-navy text-[14px] font-extrabold text-gold">{initials(x.authorName)}</span>
+                    <span>
+                      <span className="block font-extrabold text-navy">{x.authorName}</span>
+                      {x.context && <span className="text-[13.5px] text-muted">{x.context}</span>}
+                    </span>
+                  </figcaption>
+                </figure>
+              </Reveal>
+            ))}
+          </div>
+        ) : (
+          <div className="rounded-[24px] bg-white p-8 text-center ring-1 ring-line md:p-12">
+            <Stars value={null} size="size-7" className="justify-center" label="" />
+            <p className="mt-4 text-[20px] font-extrabold text-navy">{t('reviews.emptyTitle')}</p>
+            <p className="mx-auto mt-2 max-w-md text-muted">{t('reviews.emptyText')}</p>
+          </div>
+        )}
       </div>
     </section>
   );

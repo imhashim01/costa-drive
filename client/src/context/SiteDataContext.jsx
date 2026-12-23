@@ -7,7 +7,7 @@ const SiteDataContext = createContext(null);
 // Loads the public, admin-managed content once per visit. Each part fails independently,
 // so a missing section never blanks the whole site.
 export function SiteDataProvider({ children }) {
-  const [state, setState] = useState({ loading: true, settings: null, services: [], vehicles: [], pricing: null, testimonials: [], errors: {} });
+  const [state, setState] = useState({ loading: true, settings: null, services: [], vehicles: [], pricing: null, testimonials: [], reviews: { average: null, count: 0 }, errors: {} });
 
   const load = useCallback(async () => {
     setState((s) => ({ ...s, loading: true }));

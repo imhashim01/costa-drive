@@ -3,6 +3,7 @@ import {
   BadgeCheck,
   Briefcase,
   Car,
+  CarTaxiFront,
   Clock,
   HeartHandshake,
   MapPin,
@@ -38,19 +39,22 @@ export function Icon({ name, ...props }) {
   return <C aria-hidden="true" {...props} />;
 }
 
-export function Logo({ light = true, name = 'COSTA DRIVE', className = '' }) {
-  const [a, ...rest] = name.split(' ');
+export const DEFAULT_BRAND = 'Taxi Selva';
+
+/** Brand mark: yellow taxi tile + name ("TAXI" white/navy, rest gold) + optional small tagline. */
+export function Logo({ light = true, name = DEFAULT_BRAND, tagline = '', className = '' }) {
+  const [a, ...rest] = name.trim().split(/\s+/);
   return (
     <span className={`inline-flex items-center gap-2.5 ${className}`}>
-      <span className="relative grid size-9 place-items-center rounded-[10px] bg-gold text-navy">
-        <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2.6" strokeLinecap="round" aria-hidden="true">
-          <path d="M5 16c1.6-4.4 4-6.5 7.2-6.5 2 0 3.3.8 4.2 1.7" />
-          <circle cx="17.5" cy="16" r="1.6" fill="currentColor" stroke="none" />
-        </svg>
+      <span className="grid size-9 shrink-0 place-items-center rounded-[10px] bg-gold text-navy">
+        <CarTaxiFront className="size-[21px]" strokeWidth={2.2} aria-hidden="true" />
       </span>
-      <span translate="no" className={`text-[17px] font-extrabold tracking-[0.14em] ${light ? 'text-white' : 'text-navy'}`}>
-        {a}
-        {rest.length > 0 && <span className="text-gold">{rest.join(' ')}</span>}
+      <span translate="no" className="flex flex-col leading-none">
+        <span className={`text-[17px] font-extrabold tracking-[0.12em] uppercase ${light ? 'text-white' : 'text-navy'}`}>
+          {a}
+          {rest.length > 0 && <span className="text-gold"> {rest.join(' ')}</span>}
+        </span>
+        {tagline && <span className={`mt-1 text-[9.5px] font-bold tracking-[0.42em] uppercase ${light ? 'text-white/70' : 'text-navy/55'}`}>{tagline}</span>}
       </span>
     </span>
   );

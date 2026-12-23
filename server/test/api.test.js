@@ -92,7 +92,7 @@ describe('public booking flow', () => {
     const res = await request(app).post('/api/bookings').send(validBooking());
     assert.equal(res.status, 201, JSON.stringify(res.body));
     created = res.body.booking;
-    assert.match(created.reference, /^CD-\d{6}-[A-Z0-9]{5}$/);
+    assert.match(created.reference, /^TS-\d{6}-[A-Z0-9]{5}$/);
     assert.equal(created.status, 'pending');
     assert.equal(created.pricing.type, 'meter', 'default fare mode is the taximeter');
     assert.equal(created.emailSent, false, 'email not configured → never reported as sent');
@@ -281,11 +281,33 @@ describe('content management', () => {
     assert.ok(!pub.body.items.some((x) => x.authorName === 'Marta'), 'unpublished testimonials hidden');
   });
 
+  t('customers can send a review: saved hidden, approved in admin, then counted in the stars', async () => {
+    const before = (await request(app).get('/api/testimonials')).body.stats;
+    const bad = await request(app).post('/api/reviews').set(H).send({ authorName: 'A', rating: 9, quote: 'x', consent: false });
+    assert.equal(bad.status, 422);
+    const ok = await request(app).post('/api/reviews').set(H).send({ authorName: 'Hans M.', rating: 5, quote: 'Muy puntual al aeropuerto, gracias.', consent: true });
+    assert.equal(ok.status, 201);
+    const bot = await request(app).post('/api/reviews').set(H).send({ authorName: 'Bot', rating: 5, quote: 'spam spam spam', consent: true, website: 'x' });
+    assert.equal(bot.status, 422); // honeypot must be empty
+    let pub = await request(app).get('/api/testimonials');
+    assert.ok(!pub.body.items.some((x) => x.authorName === 'Hans M.'), 'customer reviews wait for approval');
+    const owner = await login('owner@test.local', 'OwnerPass1234');
+    const list = await owner.get('/api/admin/testimonials');
+    const mine = list.body.items.find((x) => x.authorName === 'Hans M.');
+    assert.equal(mine.origin, 'customer');
+    assert.equal(mine.published, false);
+    assert.equal((await owner.patch(`/api/admin/testimonials/${mine.id}`).set(H).send({ published: true })).status, 200);
+    pub = await request(app).get('/api/testimonials');
+    assert.ok(pub.body.items.some((x) => x.authorName === 'Hans M.' && x.rating === 5));
+    assert.equal(pub.body.stats.count, before.count + 1);
+    assert.ok(pub.body.stats.average >= 1 && pub.body.stats.average <= 5);
+  });
+
   t('settings update validates contact formats and is public-readable', async () => {
     const owner = await login('owner@test.local', 'OwnerPass1234');
     const bad = await owner.patch('/api/admin/settings').set(H).send({ contact: { phone: '600 000' } });
     assert.equal(bad.status, 422);
-    const ok = await owner.patch('/api/admin/settings').set(H).send({ contact: { phone: '+34600000000', whatsapp: '34600000000' }, company: { brandName: 'COSTA DRIVE' } });
+    const ok = await owner.patch('/api/admin/settings').set(H).send({ contact: { phone: '+34600000000', whatsapp: '34600000000' }, company: { brandName: 'Taxi Selva', tagline: 'Empuriabrava' } });
     assert.equal(ok.status, 200, JSON.stringify(ok.body));
     const pub = await request(app).get('/api/settings');
     assert.equal(pub.body.settings.contact.phone, '+34600000000');
@@ -295,6 +317,7 @@ describe('content management', () => {
     assert.equal(site.status, 200);
     assert.equal(site.body.settings.contact.phone, '+34600000000');
     for (const k of ['services', 'vehicles', 'testimonials']) assert.ok(Array.isArray(site.body[k]), k);
+    assert.equal(typeof site.body.reviews.count, 'number');
     assert.equal(site.body.pricing.fareMode, 'meter');
     assert.match(site.headers['cache-control'], /s-maxage=\d+/);
     assert.equal(site.body.settings.key, undefined);

@@ -130,7 +130,7 @@ const table = (r) =>
 
 function customerMessage(b, settings) {
   const t = T[b.locale] || T.es;
-  const brand = settings?.company?.brandName || 'COSTA DRIVE';
+  const brand = settings?.company?.brandName || 'Taxi Selva';
   const contactLine = [settings?.contact?.phoneDisplay || settings?.contact?.phone, settings?.contact?.showEmail ? settings?.contact?.email : '']
     .filter(Boolean)
     .join(' · ');

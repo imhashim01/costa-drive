@@ -22,7 +22,7 @@ function useCompany() {
     license: c.licenseInfo || <P>Número de licencia de taxi / autorización de transporte</P>,
     email: settings?.contact?.email || <P>Correo de contacto</P>,
     phone: settings?.contact?.phoneDisplay || settings?.contact?.phone || <P>Teléfono</P>,
-    brand: c.brandName || 'COSTA DRIVE',
+    brand: c.brandName || 'Taxi Selva',
     reviewed: Boolean(settings?.legal?.legalReviewed),
     version: settings?.legal?.privacyPolicyVersion || '',
   };

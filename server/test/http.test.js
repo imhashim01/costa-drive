@@ -95,3 +95,11 @@ test('rate limiter responds 429 after the login limit', async () => {
   assert.equal(last.status, 429);
   delete process.env.TEST_RATE_LIMITS;
 });
+
+test('review form: validation runs before the database and the CSRF guard applies', async () => {
+  const noHeader = await request(app).post('/api/reviews').set('Origin', ORIGIN).send({ authorName: 'Ana', rating: 5, quote: 'Excelente servicio', consent: true });
+  assert.equal(noHeader.status, 403);
+  const bad = await request(app).post('/api/reviews').set('Origin', ORIGIN).set('X-Requested-With', 'costa-drive').send({ authorName: 'A', rating: 6, quote: 'x' });
+  assert.equal(bad.status, 422);
+  for (const f of ['authorName', 'rating', 'quote', 'consent']) assert.ok(bad.body.error.details.some((d) => d.field === f || d.path === f), f);
+});

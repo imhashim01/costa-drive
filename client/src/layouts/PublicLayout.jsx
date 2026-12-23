@@ -8,6 +8,40 @@ import { useSiteData } from '../context/SiteDataContext.jsx';
 import { WhatsAppIcon } from '../components/ui/Icon.jsx';
 import { phoneLabel, telHref, whatsappHref } from '../utils/contact.js';
 
+/**
+ * Phones and tablets: a bar fixed to the bottom of the screen with "Call now" and "WhatsApp",
+ * always visible (client request, like the reference site). Desktop keeps the round buttons.
+ */
+function MobileActionBar() {
+  const { t } = useI18n();
+  const { settings } = useSiteData();
+  const tel = telHref(settings);
+  const wa = whatsappHref(settings, t('contact.whatsappText'));
+  if (!tel && !wa) return null;
+  return (
+    <>
+      {/* Space so the bar never covers the end of the page. */}
+      <div aria-hidden="true" className="h-[calc(64px+env(safe-area-inset-bottom))] lg:hidden" />
+      <nav
+        aria-label={t('mobileBar.label')}
+        className={`fixed inset-x-0 bottom-0 z-40 grid border-t border-black/10 pb-[env(safe-area-inset-bottom)] shadow-[0_-8px_24px_rgb(16_29_43/0.18)] lg:hidden ${tel && wa ? 'grid-cols-2' : 'grid-cols-1'}`}
+        style={{ background: 'var(--color-navy)' }}
+      >
+        {tel && (
+          <a href={tel} aria-label={`${t('mobileBar.call')} ${phoneLabel(settings)}`} className="flex h-16 items-center justify-center gap-2.5 bg-gold text-[17px] font-extrabold text-navy active:brightness-95">
+            <Phone className="size-5" aria-hidden="true" /> {t('mobileBar.call')}
+          </a>
+        )}
+        {wa && (
+          <a href={wa} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${phoneLabel(settings)}`} className="flex h-16 items-center justify-center gap-2.5 bg-navy text-[17px] font-extrabold text-white active:bg-navy-700">
+            <WhatsAppIcon className="size-[22px] text-[#25D366]" /> WhatsApp
+          </a>
+        )}
+      </nav>
+    </>
+  );
+}
+
 function FloatingContact() {
   const { t } = useI18n();
   const { settings } = useSiteData();
@@ -15,7 +49,7 @@ function FloatingContact() {
   const wa = whatsappHref(settings, t('contact.whatsappText'));
   if (!tel && !wa) return null;
   return (
-    <div className="fixed right-4 bottom-[max(16px,env(safe-area-inset-bottom))] z-40 flex flex-col items-center gap-3 sm:right-6 sm:bottom-6">
+    <div className="fixed right-6 bottom-6 z-40 hidden flex-col items-center gap-3 lg:flex">
       {wa && (
         <a href={wa} target="_blank" rel="noreferrer" aria-label={`WhatsApp ${phoneLabel(settings)}`} className="grid size-14 place-items-center rounded-full bg-[#25D366] text-white shadow-float ring-1 ring-black/5 transition duration-300 hover:-translate-y-0.5 active:scale-95">
           <WhatsAppIcon className="size-6" />
@@ -51,6 +85,7 @@ export function PublicLayout() {
       </main>
       <Footer />
       <FloatingContact />
+      <MobileActionBar />
     </>
   );
 }

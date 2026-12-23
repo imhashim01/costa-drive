@@ -13,7 +13,7 @@ if (!site) {
   process.exit(0);
 }
 
-const paths = ['/', '/servicios', '/tarifas', '/flota', '/nosotros', '/contacto', '/reservar', '/aviso-legal', '/privacidad', '/cookies'];
+const paths = ['/', '/servicios', '/tarifas', '/flota', '/nosotros', '/contacto', '/reservar', '/valorar', '/aviso-legal', '/privacidad', '/cookies'];
 if (api) {
   try {
     const res = await fetch(`${api}/api/services`, { signal: AbortSignal.timeout(8000) });

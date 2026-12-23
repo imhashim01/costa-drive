@@ -110,7 +110,7 @@ export const listBookingsQuery = z.object({
   sort: z.enum(['pickupAt', '-pickupAt', 'createdAt', '-createdAt']).default('-createdAt'),
 });
 
-export const referenceParams = z.object({ reference: z.string().trim().toUpperCase().regex(/^CD-\d{6}-[A-Z0-9]{5}$/, 'Referencia no válida') });
+export const referenceParams = z.object({ reference: z.string().trim().toUpperCase().regex(/^(CD|TS)-\d{6}-[A-Z0-9]{5}$/, 'Referencia no válida') });
 export const lookupQuery = z
   .object({
     email: z.string().trim().toLowerCase().email().max(254).optional(),

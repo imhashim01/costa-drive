@@ -52,7 +52,7 @@ export function createApp() {
   }
 
   app.use('/api', globalLimiter, routes);
-  app.get('/', (_req, res) => res.json({ name: 'COSTA DRIVE API', docs: '/api/health' }));
+  app.get('/', (_req, res) => res.json({ name: 'Taxi Selva API', docs: '/api/health' }));
   app.use(notFoundHandler);
   app.use(errorHandler);
   return app;

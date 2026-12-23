@@ -11,7 +11,7 @@ export function Seo({ title, description, image = '/images/hero.jpg', noindex = 
   const { pathname } = useLocation();
   const { lang, L } = useI18n();
   const { settings } = useSiteData();
-  const brand = settings?.company?.brandName || 'COSTA DRIVE';
+  const brand = settings?.company?.brandName || 'Taxi Selva';
   const fullTitle = title ? `${title} · ${brand}` : `${brand} · Taxi Costa Brava`;
   const desc = description || L(settings?.seo?.defaultDescription) || '';
   const base = settings?.seo?.siteUrl || SITE_URL;
@@ -43,7 +43,7 @@ export function businessJsonLd(settings, L) {
   const data = {
     '@context': 'https://schema.org',
     '@type': 'TaxiService',
-    name: settings.company?.brandName || 'COSTA DRIVE',
+    name: settings.company?.brandName || 'Taxi Selva',
     url: base,
     image: `${base}/images/hero.jpg`,
   };

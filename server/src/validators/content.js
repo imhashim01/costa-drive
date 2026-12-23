@@ -74,6 +74,7 @@ export const testimonialSchema = z.object({
   authorName: trimmed(80, 1),
   context: trimmed(80).default(''),
   quote: trimmed(600, 5),
+  rating: z.number().int().min(1).max(5).nullable().default(null),
   locale: z.string().max(5).default('es'),
   source: trimmed(80).default(''),
   verified: z.boolean().default(false),
@@ -81,6 +82,25 @@ export const testimonialSchema = z.object({
   sortOrder,
 });
 export const testimonialUpdateSchema = testimonialSchema.partial().strict();
+
+/** Review sent by a customer from the website ("Leave a review"). Always saved hidden. */
+export const reviewSubmitSchema = z
+  .object({
+    authorName: trimmed(60, 2),
+    rating: z.coerce.number().int().min(1, 'Elige de 1 a 5 estrellas.').max(5),
+    quote: trimmed(600, 10),
+    context: trimmed(80).default(''),
+    bookingReference: z
+      .string()
+      .trim()
+      .toUpperCase()
+      .regex(/^((CD|TS)-\d{6}-[A-Z0-9]{5})?$/, 'Referencia no válida')
+      .default(''),
+    locale: z.enum(['es', 'ca', 'en', 'fr', 'de', 'ru', 'nl']).default('es'),
+    consent: z.literal(true, { errorMap: () => ({ message: 'Debes aceptar la política de privacidad.' }) }),
+    website: z.string().max(0).optional().default(''), // honeypot: real people leave it empty
+  })
+  .strict();
 
 const benefit = z.object({
   icon: z.string().trim().max(40).regex(/^[a-z0-9-]+$/).default('badge-check'),
@@ -115,6 +135,7 @@ export const settingsSchema = z
     company: z
       .object({
         brandName: trimmed(60, 1),
+        tagline: trimmed(60),
         legalName: trimmed(160),
         taxId: trimmed(30),
         registryInfo: trimmed(300),

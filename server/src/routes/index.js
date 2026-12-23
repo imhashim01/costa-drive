@@ -9,7 +9,7 @@ import * as content from '../controllers/contentController.js';
 import * as media from '../controllers/mediaController.js';
 import { dashboardStats } from '../controllers/statsController.js';
 import { requireAuth, requireRole } from '../middleware/auth.js';
-import { bookingLimiter, csrfGuard, loginLimiter, lookupLimiter, quoteLimiter } from '../middleware/security.js';
+import { bookingLimiter, csrfGuard, loginLimiter, lookupLimiter, quoteLimiter, reviewLimiter } from '../middleware/security.js';
 import { validate } from '../middleware/validate.js';
 import {
   createBookingSchema,
@@ -28,6 +28,7 @@ import {
   serviceSchema,
   serviceUpdateSchema,
   settingsSchema,
+  reviewSubmitSchema,
   testimonialSchema,
   testimonialUpdateSchema,
   vehicleSchema,
@@ -70,6 +71,7 @@ router.get('/services', content.listServices);
 router.get('/services/:slug', validate({ params: z.object({ slug: z.string().regex(/^[a-z0-9-]{1,80}$/) }) }), content.getService);
 router.get('/vehicles', content.listVehicles);
 router.get('/testimonials', content.listTestimonials);
+router.post('/reviews', reviewLimiter, csrfGuard, validate({ body: reviewSubmitSchema }), content.submitReview);
 router.get('/pricing', content.getPricing);
 router.get('/settings', content.getSettings);
 router.get('/site', content.getSite); // all public content in one cached request

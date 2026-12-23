@@ -14,6 +14,7 @@ export const globalLimiter = rateLimit({ ...limiterDefaults, windowMs: 15 * 60 *
 export const loginLimiter = rateLimit({ ...limiterDefaults, windowMs: 15 * 60 * 1000, limit: 10, skipSuccessfulRequests: true });
 export const bookingLimiter = rateLimit({ ...limiterDefaults, windowMs: 60 * 60 * 1000, limit: 10 });
 export const lookupLimiter = rateLimit({ ...limiterDefaults, windowMs: 15 * 60 * 1000, limit: 30 });
+export const reviewLimiter = rateLimit({ ...limiterDefaults, windowMs: 60 * 60 * 1000, limit: 5 });
 export const quoteLimiter = rateLimit({ ...limiterDefaults, windowMs: 15 * 60 * 1000, limit: 120 });
 
 /**

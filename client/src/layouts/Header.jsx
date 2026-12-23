@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, Menu, Phone, X } from 'lucide-react';
 import { LOCALES, useI18n } from '../i18n/index.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
-import { Logo, WhatsAppIcon } from '../components/ui/Icon.jsx';
+import { DEFAULT_BRAND, Logo, WhatsAppIcon } from '../components/ui/Icon.jsx';
 import { Button } from '../components/ui/Button.jsx';
 import { Flag } from '../components/ui/Flag.jsx';
 import { phoneLabel, telHref, whatsappHref } from '../utils/contact.js';
@@ -37,7 +37,8 @@ function LanguageSwitcher({ solid }) {
         aria-label={`${t('nav.language')}: ${current.dict['lang.name']}`}
         onClick={() => setOpen((o) => !o)}
         onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}
-        className={`flex min-h-10 items-center gap-1.5 rounded-full px-3 text-sm font-bold transition ${solid ? 'text-navy hover:bg-mist' : 'text-white hover:bg-white/10'}`}
+        // Outlined on phones so the language choice is obvious at first glance (client request).
+        className={`flex min-h-10 items-center gap-1.5 rounded-full border px-3 text-sm font-bold transition sm:border-transparent ${solid ? 'border-line text-navy hover:bg-mist' : 'border-white/35 text-white hover:bg-white/10'}`}
       >
         <Flag code={current.code} />
         <span translate="no">{current.short}</span>
@@ -98,7 +99,7 @@ export function Header() {
     <header className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${solid ? 'bg-white/95 shadow-[0_1px_0_#e4e8ee] backdrop-blur-md' : 'bg-transparent'}`}>
       <nav className={`container-x flex items-center justify-between gap-4 transition-all duration-500 ${solid ? 'h-[72px]' : 'h-[84px]'}`} aria-label={t('nav.main')}>
         <Link to="/" aria-label={t('nav.home')} className="flex min-h-11 items-center">
-          <Logo light={!solid} name={settings?.company?.brandName || 'COSTA DRIVE'} />
+          <Logo light={!solid} name={settings?.company?.brandName || DEFAULT_BRAND} tagline={settings?.company?.tagline} />
         </Link>
 
         <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
@@ -125,9 +126,7 @@ export function Header() {
         </ul>
 
         <div className="flex items-center gap-1 sm:gap-2">
-          <div className="hidden sm:block">
-            <LanguageSwitcher solid={solid} />
-          </div>
+          <LanguageSwitcher solid={solid} />
           {tel && (
             <a href={tel} aria-label={`${t('nav.call')} ${phoneLabel(settings)}`} className={`hidden items-center gap-2 rounded-full px-2 py-2 text-sm font-bold whitespace-nowrap xl:flex ${solid ? 'text-navy' : 'text-white'}`}>
               <span className={`grid size-8 place-items-center rounded-full ${solid ? 'bg-mist' : 'bg-white/15'}`}>
@@ -174,9 +173,6 @@ export function Header() {
               <div className="grid grid-cols-2 gap-3">
                 {tel && <Button href={tel} variant="ghostLight" className="!min-h-14"><Phone className="size-4" aria-hidden="true" /> {t('common.call')}</Button>}
                 {wa && <Button href={wa} target="_blank" rel="noreferrer" variant="ghostLight" className="!min-h-14"><WhatsAppIcon /> WhatsApp</Button>}
-              </div>
-              <div className="mt-2 flex justify-center sm:hidden">
-                <LanguageSwitcher solid={false} />
               </div>
             </div>
           </motion.div>

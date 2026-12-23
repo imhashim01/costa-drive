@@ -26,7 +26,16 @@ const PICKUPS = ['Empuriabrava', 'Castelló d’Empúries', 'Aeropuerto de Barce
 
 export const demoSettings = {
   isDemo: true,
-  company: { brandName: 'COSTA DRIVE', legalName: '', taxId: '', registryInfo: '', licenseInfo: '', address: '' },
+  // Client's business details (given 23 Dec 2026).
+  company: {
+    brandName: 'Taxi Selva',
+    tagline: 'Empuriabrava',
+    legalName: '',
+    taxId: '',
+    registryInfo: '',
+    licenseInfo: '',
+    address: 'Carrer Sector Port Empordà, 3, P02 52 · 17487 Empuriabrava (Girona)',
+  },
   contact: {
     // Client's number (given 21 Dec 2026). Used for calls and for WhatsApp bookings.
     phone: '+34609230634',
@@ -34,14 +43,14 @@ export const demoSettings = {
     whatsapp: '34609230634',
     email: '',
     showEmail: false,
-    openingHours: L('Horario pendiente de confirmar', 'Horari pendent de confirmar', 'Opening hours to be confirmed', 'Horaires à confirmer', 'Öffnungszeiten noch zu bestätigen', 'Часы работы уточняются', 'Openingstijden nog te bevestigen'),
-    available24h: false,
+    openingHours: L('24 horas, todos los días', '24 hores, cada dia', '24 hours, every day', '24 h/24, tous les jours', '24 Stunden, jeden Tag', 'Круглосуточно, без выходных', '24 uur per dag, elke dag'),
+    available24h: true, // "Servicio 24H" (client's sign)
   },
   hero: {
     eyebrow: L('Servicio de taxi · Costa Brava', 'Servei de taxi · Costa Brava', 'Taxi service · Costa Brava', 'Service de taxi · Costa Brava', 'Taxiservice · Costa Brava', 'Такси · Коста-Брава', 'Taxiservice · Costa Brava'),
     titleStart: L('Servicio de taxi en', 'Servei de taxi a', 'Taxi service in', 'Service de taxi à', 'Taxiservice in', 'Такси в', 'Taxiservice in'),
     titleHighlight: L('Empuriabrava o Castelló d’Empúries', 'Empuriabrava o Castelló d’Empúries', 'Empuriabrava or Castelló d’Empúries', 'Empuriabrava ou Castelló d’Empúries', 'Empuriabrava oder Castelló d’Empúries', 'Эмпуриабраве и Кастельо-д’Эмпуриес', 'Empuriabrava of Castelló d’Empúries'),
-    titleEnd: L('las 24 horas', 'les 24 hores', 'around the clock', '24 h/24', 'rund um die Uhr', 'круглосуточно', 'dag en nacht'),
+    titleEnd: L('las 24 horas', 'les 24 hores', '24 hours a day', '24 heures sur 24', '24 Stunden am Tag', '24 часа в сутки', '24 uur per dag'),
     subtitle: L(
       'Descubre una nueva forma de viajar. Transporte cómodo, seguro y puntual en Empuriabrava, Roses y alrededores.',
       'Descobreix una nova manera de viatjar. Transport còmode, segur i puntual a Empuriabrava, Roses i rodalies.',
@@ -213,11 +222,8 @@ export const demoRoutes = [
   { origin: 'Empuriabrava', destination: 'Estación Figueres Vilafant', fixedFare: null, featured: true, sortOrder: 4, isDemo: true },
 ];
 
-export const demoTestimonials = [
-  { authorName: 'Cliente de ejemplo', context: 'Traslado al aeropuerto', quote: 'Texto de ejemplo: el conductor nos esperaba en llegadas con un cartel y el viaje hasta Empuriabrava fue muy cómodo.', sortOrder: 1 },
-  { authorName: 'Cliente de ejemplo', context: 'Transporte para grupos', quote: 'Texto de ejemplo: reservamos el vehículo grande para toda la familia y había sitio de sobra para las maletas.', sortOrder: 2 },
-  { authorName: 'Cliente de ejemplo', context: 'Estación de tren', quote: 'Texto de ejemplo: puntuales a las cinco de la mañana para llegar al tren. Trato amable y profesional.', sortOrder: 3 },
-].map((t) => ({ ...t, isDemo: true, published: true, verified: false }));
+// No demo reviews: reviews on the site come only from real customers (Opiniones → approve).
+export const demoTestimonials = [];
 
 export { PICKUPS };
 
@@ -225,6 +231,10 @@ export async function seedDemo({ reset = false } = {}) {
   const results = {};
   const seedCollection = async (Model, docs, label) => {
     if (reset) await Model.deleteMany({ isDemo: true });
+    if (!docs.length) {
+      results[label] = 0;
+      return;
+    }
     if ((await Model.countDocuments()) === 0) {
       await Model.create(docs);
       results[label] = docs.length;
