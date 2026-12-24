@@ -30,6 +30,7 @@ export const esc = (s = '') =>
 
 const T = {
   es: {
+    fixedAgree: 'Precio cerrado: lo acordamos contigo antes del viaje',
     meter: 'Según taxímetro (tarifa oficial)',
     subject: (r) => `Hemos recibido tu solicitud de reserva ${r}`,
     hello: (n) => `Hola ${n},`,
@@ -40,6 +41,7 @@ const T = {
     contact: 'Si necesitas cambiar algo, contáctanos indicando tu referencia.',
   },
   en: {
+    fixedAgree: 'Fixed price: agreed with you before the trip',
     meter: 'By taximeter (official fare)',
     subject: (r) => `We have received your booking request ${r}`,
     hello: (n) => `Hello ${n},`,
@@ -50,6 +52,7 @@ const T = {
     contact: 'If you need to change anything, contact us quoting your reference.',
   },
   ca: {
+    fixedAgree: 'Preu tancat: l’acordem amb tu abans del viatge',
     meter: 'Segons taxímetre (tarifa oficial)',
     subject: (r) => `Hem rebut la teva sol·licitud de reserva ${r}`,
     hello: (n) => `Hola ${n},`,
@@ -60,6 +63,7 @@ const T = {
     contact: 'Si has de canviar alguna cosa, contacta’ns indicant la referència.',
   },
   fr: {
+    fixedAgree: 'Prix fixe : convenu avec vous avant le trajet',
     meter: 'Au taximètre (tarif officiel)',
     subject: (r) => `Nous avons bien reçu votre demande de réservation ${r}`,
     hello: (n) => `Bonjour ${n},`,
@@ -70,6 +74,7 @@ const T = {
     contact: 'Pour toute modification, contactez-nous en indiquant votre référence.',
   },
   nl: {
+    fixedAgree: 'Vaste prijs: met je afgesproken vóór de rit',
     meter: 'Volgens taximeter (officieel tarief)',
     subject: (r) => `We hebben je boekingsaanvraag ${r} ontvangen`,
     hello: (n) => `Hallo ${n},`,
@@ -80,6 +85,7 @@ const T = {
     contact: 'Wil je iets wijzigen? Neem contact met ons op en vermeld je referentie.',
   },
   de: {
+    fixedAgree: 'Festpreis: wird vor der Fahrt mit Ihnen vereinbart',
     meter: 'Nach Taxameter (offizieller Tarif)',
     subject: (r) => `Wir haben Ihre Buchungsanfrage ${r} erhalten`,
     hello: (n) => `Hallo ${n},`,
@@ -90,6 +96,7 @@ const T = {
     contact: 'Für Änderungen kontaktieren Sie uns bitte unter Angabe Ihrer Referenz.',
   },
   ru: {
+    fixedAgree: 'Фиксированная цена: согласуем с вами до поездки',
     meter: 'По таксометру (официальный тариф)',
     subject: (r) => `Мы получили вашу заявку на бронирование ${r}`,
     hello: (n) => `Здравствуйте, ${n}!`,
@@ -99,11 +106,23 @@ const T = {
     quote: 'По запросу', estimate: 'Оценка (не подтверждена)', fixed: 'Цена маршрута (требует подтверждения)',
     contact: 'Если нужно что-то изменить, свяжитесь с нами и укажите номер брони.',
   },
+  zh: {
+    fixedAgree: '固定价格：出发前与您商定',
+    meter: '按计价器收费（官方车费）',
+    subject: (r) => `我们已收到您的预订请求 ${r}`,
+    hello: (n) => `${n}，您好：`,
+    intro: '我们已收到您的预订请求。预订尚未确认：我们会尽快与您联系并确认。',
+    status: '状态', pending: '等待确认',
+    ref: '预订编号', route: '路线', date: '日期和时间', pax: '乘客', ret: '返程', price: '价格',
+    quote: '需报价', estimate: '估价（未确认）', fixed: '路线价格（待确认）',
+    contact: '如需更改，请联系我们并提供预订编号。',
+  },
 };
 
 const money = (n, c = 'EUR') => new Intl.NumberFormat('es-ES', { style: 'currency', currency: c }).format(n);
 
 function priceText(b, t) {
+  if (b.fareAgreement === 'fixed') return t.fixedAgree;
   const p = b.pricing;
   if (p?.type === 'meter') return t.meter;
   if (!p || p.type === 'quote' || p.amount == null) return t.quote;
@@ -150,6 +169,7 @@ function adminMessage(b) {
     ['Teléfono', b.customer.phone ? `${b.customer.phoneCountryCode} ${b.customer.phone}` : 'Por WhatsApp'],
     ['Email', b.customer.email || '—'],
     ['Canal', b.source === 'whatsapp' ? 'WhatsApp' : 'Web'],
+    ['Forma de pago', b.fareAgreement === 'fixed' ? 'PRECIO CERRADO: acordar el precio con el cliente antes del viaje' : 'Según taxímetro'],
     ['Vehículo', b.vehicleName || 'Sin preferencia'],
     ['Servicio', b.serviceName || '—'],
     ['Vuelo', b.flightNumber || '—'],

@@ -3,7 +3,7 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
-import { AlertCircle, ArrowRight, Baby, CalendarDays, Clock, ChevronDown, Luggage, Mail, MapPin, Navigation, Phone, Plane, ShieldCheck, User, Users } from 'lucide-react';
+import { AlertCircle, ArrowRight, Baby, CalendarDays, Check, Clock, ChevronDown, Gauge, Handshake, Luggage, Mail, MapPin, Navigation, Phone, Plane, ShieldCheck, User, Users } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
 import { useSiteData } from '../context/SiteDataContext.jsx';
 import { Seo } from '../components/Seo.jsx';
@@ -17,7 +17,9 @@ import { useFareQuote } from '../hooks/useFareQuote.js';
 import { publicApi } from '../services/publicApi.js';
 import { toApiError } from '../services/api.js';
 import { COUNTRY_CODES } from '../config/site.js';
-import { formatDate, normalizePlace, todayMadrid } from '../utils/format.js';
+import { formatDate, formatMoney, normalizePlace, todayMadrid } from '../utils/format.js';
+
+const money = (n, lang) => formatMoney(n, 'EUR', lang);
 import { session } from '../utils/storage.js';
 import { whatsappHref } from '../utils/contact.js';
 import { buildWhatsappBookingText, isMobileDevice } from '../utils/whatsappBooking.js';
@@ -42,6 +44,7 @@ function useBookingSchema({ maxPassengers, pickups, restricted, phoneRequired })
     return z
       .object({
         tripType: z.enum(['one_way', 'return']),
+        fareAgreement: z.enum(['meter', 'fixed']),
         pickup: req(2),
         destination: req(2),
         date: z.string().min(1, t('validation.date')).refine((d) => d >= today, t('validation.pastDate')),
@@ -128,6 +131,7 @@ export function BookingPage() {
     mode: 'onTouched',
     defaultValues: {
       tripType: p('tripType') === 'return' ? 'return' : 'one_way',
+      fareAgreement: p('pay') === 'fixed' ? 'fixed' : 'meter',
       pickup: p('pickup'),
       destination: p('destination'),
       date: p('date'),
@@ -174,6 +178,13 @@ export function BookingPage() {
 
   const quoteInput = { pickup: w.pickup, destination: w.destination, passengers: Number(w.passengers) || 1, vehicleId: w.vehicleId || '', tripType: w.tripType, childSeats: Number(w.childSeats) || 0, time: w.time || undefined, date: w.date || undefined };
   const { pricing, loading: quoting } = useFareQuote(quoteInput, { enabled: !meterMode });
+  // Reference prices from the fare table for this journey (either direction when the route allows it).
+  const routeFare = useMemo(() => {
+    const a = normalizePlace(w.pickup || '');
+    const b = normalizePlace(w.destination || '');
+    if (!a || !b) return null;
+    return (sitePricing?.routes || []).find((r) => r.fixedFare != null && ((normalizePlace(r.origin) === a && normalizePlace(r.destination) === b) || (r.bidirectional !== false && normalizePlace(r.origin) === b && normalizePlace(r.destination) === a))) || null;
+  }, [sitePricing, w.pickup, w.destination]);
   const selectedVehicle = vehicles.find((v) => v.id === w.vehicleId);
   const selectedService = services.find((s) => s.slug === w.serviceSlug);
 
@@ -272,6 +283,7 @@ export function BookingPage() {
                   )}
                 </Field>
               </div>
+              <PaymentChoice value={w.fareAgreement} onChange={(v) => setValue('fareAgreement', v, { shouldValidate: false })} route={routeFare} />
             </Section>
 
             <Section step={2} title={t('booking.you')}>
@@ -385,7 +397,13 @@ export function BookingPage() {
                 {selectedVehicle && <div className="flex justify-between gap-3"><dt className="text-muted">{t('booking.vehicle')}</dt><dd className="text-right font-semibold text-navy">{L(selectedVehicle.name)}</dd></div>}
               </dl>
               <div className="mt-5 border-t border-line pt-5">
-                {!meterMode && w.pickup && w.destination ? <FareDisplay pricing={pricing} loading={quoting} tripType={w.tripType} /> : <FareDisplay pricing={{ type: 'meter' }} />}
+                {w.fareAgreement === 'fixed' ? (
+                  <FixedPriceSummary route={routeFare} />
+                ) : !meterMode && w.pickup && w.destination ? (
+                  <FareDisplay pricing={pricing} loading={quoting} tripType={w.tripType} />
+                ) : (
+                  <FareDisplay pricing={{ type: 'meter' }} />
+                )}
               </div>
               {submitError && (
                 <p role="alert" className="mt-5 flex items-start gap-2 rounded-xl bg-red-50 p-3 text-[14px] font-semibold text-red-700">
@@ -414,5 +432,61 @@ export function BookingPage() {
         </form>
       </section>
     </>
+  );
+}
+
+
+/** "How do you want to pay?" — by taximeter, or a closed price agreed before the trip. */
+function PaymentChoice({ value, onChange, route }) {
+  const { t, lang } = useI18n();
+  const options = [
+    { id: 'meter', icon: Gauge, title: t('booking.payMeter'), text: t('booking.payMeterText') },
+    { id: 'fixed', icon: Handshake, title: t('booking.payFixed'), text: t('booking.payFixedText') },
+  ];
+  return (
+    <fieldset className="mt-6 border-t border-line pt-6">
+      <legend className="sr-only">{t('booking.payTitle')}</legend>
+      <p aria-hidden="true" className="text-[16px] font-extrabold text-navy">{t('booking.payTitle')}</p>
+      <p className="mt-1 text-[14px] leading-relaxed text-muted">{t('booking.payIntro')}</p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+        {options.map(({ id, icon: Ico, title, text }) => {
+          const on = value === id;
+          return (
+            <label key={id} data-pay={id} className={`relative flex cursor-pointer gap-3 rounded-2xl p-4 ring-1 transition ${on ? 'bg-gold-100 ring-2 ring-gold' : 'bg-white ring-line hover:ring-gold'}`}>
+              <input type="radio" name="fareAgreement" value={id} checked={on} onChange={() => onChange(id)} className="peer sr-only" />
+              <span className={`grid size-10 shrink-0 place-items-center rounded-xl ${on ? 'bg-gold text-navy' : 'bg-mist text-gold-600'}`}><Ico className="size-5" aria-hidden="true" /></span>
+              <span className="min-w-0 pr-5">
+                <span className="block text-[15px] font-extrabold text-navy">{title}</span>
+                <span className="mt-1 block text-[13.5px] leading-relaxed text-muted">{text}</span>
+              </span>
+              {on && <Check className="absolute top-3 right-3 size-4 text-gold-600" aria-hidden="true" />}
+              <span className="pointer-events-none absolute inset-0 rounded-2xl peer-focus-visible:ring-2 peer-focus-visible:ring-navy" aria-hidden="true" />
+            </label>
+          );
+        })}
+      </div>
+      {value === 'fixed' && (
+        <p className="mt-3 rounded-xl bg-mist p-3.5 text-[13.5px] leading-relaxed text-navy" aria-live="polite">
+          {route ? t('booking.payFixedRoute', { day: money(route.fixedFare, lang), night: money(route.fareNight ?? route.fixedFare, lang) }) : t('booking.payFixedNoRoute')}
+        </p>
+      )}
+    </fieldset>
+  );
+}
+
+function FixedPriceSummary({ route }) {
+  const { t, lang } = useI18n();
+  return (
+    <div aria-live="polite">
+      <p className="flex items-center gap-2 text-[16px] font-extrabold text-navy">
+        <Handshake className="size-5 text-gold-600" aria-hidden="true" /> {t('booking.payFixed')}
+      </p>
+      {route && (
+        <p className="mt-2 text-[14px] text-navy">
+          {t('prices.approx')} <strong>{money(route.fixedFare, lang)}</strong> · <span className="text-muted">{t('prices.night')}: {money(route.fareNight ?? route.fixedFare, lang)}</span>
+        </p>
+      )}
+      <p className="mt-2 text-[13.5px] leading-relaxed text-muted">{t('booking.payFixedSummary')}</p>
+    </div>
   );
 }

@@ -9,6 +9,7 @@
  * Refuses to run when NODE_ENV=production unless --allow-production is passed.
  */
 import { env } from '../config/env.js';
+import { ZH } from './zhTexts.js';
 import { connectDB, disconnectDB } from '../config/db.js';
 import { PricingConfig } from '../models/PricingConfig.js';
 import { Route } from '../models/Route.js';
@@ -19,7 +20,8 @@ import { Vehicle } from '../models/Vehicle.js';
 
 const args = new Set(process.argv.slice(2));
 // Localised text: es, ca, en, fr, de, ru, nl (translations to be reviewed by native speakers).
-const L = (es, ca = '', en = '', fr = '', de = '', ru = '', nl = '') => ({ es, ca, en, fr, de, ru, nl });
+// zh (Chinese) comes from zhTexts.js, looked up by the Spanish text.
+const L = (es, ca = '', en = '', fr = '', de = '', ru = '', nl = '', zh = ZH[es] || '') => ({ es, ca, en, fr, de, ru, nl, zh });
 
 // Pickup points confirmed by the client.
 const PICKUPS = ['Empuriabrava', 'Castelló d’Empúries', 'Aeropuerto de Barcelona-El Prat', 'Aeropuerto de Girona-Costa Brava', 'Aeropuerto de Perpiñán-Rivesaltes'];
@@ -219,7 +221,7 @@ export const demoVehicles = [
 // Approximate fares from Empuriabrava supplied by the client (23 Dec 2026): weekdays 08:00–20:00 /
 // nights 20:00–08:00, weekends and holidays. Tolls and supplements not included. Editable in Admin → Tarifas.
 // They are the client's own data, so isDemo is false (a demo reset does not delete them).
-const CLIENT_FARES = [
+export const CLIENT_FARES = [
   { destination: "Área de l'Empordà", fixedFare: 48, fareNight: 52 },
   { destination: "Andorra la Vella", fixedFare: 378, fareNight: 406 },
   { destination: "Área Porta Catalana", fixedFare: 58, fareNight: 62 },
@@ -235,7 +237,6 @@ const CLIENT_FARES = [
   { destination: "Castelldefels", fixedFare: 273, fareNight: 294 },
   { destination: "Castelló d'Empúries", fixedFare: 14, fareNight: 15 },
   { destination: "Cerbère", fixedFare: 75, fareNight: 80 },
-  { destination: "Empuriabrava bus", fixedFare: 10, fareNight: 12 },
   { destination: "Figueres", fixedFare: 30, fareNight: 32 },
   { destination: "Figueres AVE", fixedFare: 35, fareNight: 38, featured: true },
   { destination: "Garriguella", fixedFare: 30, fareNight: 32 },
@@ -267,7 +268,7 @@ const CLIENT_FARES = [
   { destination: "Portbou", fixedFare: 65, fareNight: 69 },
   { destination: "Reus Aeropuerto", fixedFare: 394, fareNight: 423 },
   { destination: "Roses", fixedFare: 22, fareNight: 24 },
-  { destination: "Roses Almadrava", fixedFare: 40, fareNight: 32 },
+  { destination: "Roses Almadrava", fixedFare: 28, fareNight: 32 }, // corrected by the client (24 Dec 2026)
   { destination: "Sant Feliu de Guíxols", fixedFare: 147, fareNight: 158 },
   { destination: "Santa Margarida", fixedFare: 18, fareNight: 21 },
   { destination: "Sant Pere Pescador", fixedFare: 26, fareNight: 29 },
@@ -280,6 +281,8 @@ const CLIENT_FARES = [
   { destination: "Vilajuïga", fixedFare: 32, fareNight: 33 },
   { destination: "Vilamalla", fixedFare: 32, fareNight: 33 },
 ];
+// Removed by the client (24 Dec 2026); `npm run update:content` deletes them from the database.
+export const REMOVED_FARES = ['Empuriabrava bus'];
 export const demoRoutes = CLIENT_FARES.map((r, i) => ({ origin: 'Empuriabrava', vehicleCategory: 'any', bidirectional: true, active: true, featured: false, ...r, sortOrder: i + 1, isDemo: false }));
 
 // No demo reviews: reviews on the site come only from real customers (Opiniones → approve).

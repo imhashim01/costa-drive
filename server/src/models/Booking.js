@@ -82,6 +82,8 @@ const bookingSchema = new mongoose.Schema(
 
     // Estimate/quote calculated on the server at submission time (never changed by later tariff edits).
     pricing: { type: pricingSnapshotSchema, required: true },
+    // How the customer wants to pay: by taximeter (default) or a closed price agreed before the trip.
+    fareAgreement: { type: String, enum: ['meter', 'fixed'], default: 'meter' },
     // Final price agreed with the customer, set by an administrator.
     confirmedFare: { type: Number, min: 0, default: null },
 

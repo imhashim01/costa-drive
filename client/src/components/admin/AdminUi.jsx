@@ -58,6 +58,7 @@ export const LANGS = [
   ['de', 'DE'],
   ['ru', 'RU'],
   ['nl', 'NL'],
+  ['zh', 'ZH'],
 ];
 
 /** Edits a { es, ca, en, fr, nl } object with language tabs. Spanish is required where marked. */

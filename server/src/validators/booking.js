@@ -56,6 +56,8 @@ export const createBookingSchema = z
     phoneCountryCode: phoneCountryCode.optional().or(z.literal('')).default('+34'),
     phone: phone.optional().or(z.literal('')).default(''),
     channel: z.enum(['web', 'whatsapp']).default('web'),
+    // 'fixed' = the customer wants a closed price agreed before the trip.
+    fareAgreement: z.enum(['meter', 'fixed']).default('meter'),
     ...journeyFields,
     privacyAccepted: z.literal(true, { errorMap: () => ({ message: 'Debes aceptar la política de privacidad' }) }),
     locale: z.enum(LOCALES).default('es'),

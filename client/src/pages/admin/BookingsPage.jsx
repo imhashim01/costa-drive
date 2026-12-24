@@ -13,6 +13,7 @@ import { formatDate, formatMoney } from '../../utils/format.js';
 const FILTER_KEYS = ['q', 'status', 'from', 'to', 'dateField', 'sort', 'page'];
 
 function priceCell(b) {
+  if (b.confirmedFare == null && b.fareAgreement === 'fixed') return <span className="font-bold text-gold-600">Precio cerrado</span>;
   if (b.confirmedFare == null && b.pricing?.type === 'meter') return <span className="text-muted">Taxímetro</span>;
   if (b.confirmedFare != null) return <span className="font-bold text-emerald-700">{formatMoney(b.confirmedFare)}</span>;
   if (b.pricing?.amount != null) return <span>{b.pricing.type === 'estimate' ? '≈ ' : ''}{formatMoney(b.pricing.amount)}</span>;

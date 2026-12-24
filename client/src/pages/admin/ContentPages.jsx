@@ -156,7 +156,7 @@ function FeaturesEditor({ value = [], onChange, label }) {
 
 const slugify = (s = '') => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 80);
 const clean = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
-const cleanLocalized = (o = {}) => Object.fromEntries(['es', 'ca', 'en', 'fr', 'de', 'ru', 'nl'].map((l) => [l, o[l] || '']));
+const cleanLocalized = (o = {}) => Object.fromEntries(['es', 'ca', 'en', 'fr', 'de', 'ru', 'nl', 'zh'].map((l) => [l, o[l] || '']));
 
 export function ServicesAdminPage() {
   return (

@@ -18,6 +18,7 @@ export function buildWhatsappBookingText(b, { reference, vehicleName, serviceNam
   lines.push(`📅 Fecha: ${fmtDate(b.date)} a las ${b.time}`);
   lines.push(`👥 Pasajeros: ${b.passengers}`);
   if (b.tripType === 'return' && b.returnDate) lines.push(`🔁 Vuelta: ${fmtDate(b.returnDate)} a las ${b.returnTime}`);
+  lines.push(b.fareAgreement === 'fixed' ? '💶 Pago: PRECIO CERRADO (acordar el precio antes del viaje)' : '💶 Pago: según taxímetro');
   if (b.flightNumber) lines.push(`✈️ Vuelo: ${b.flightNumber}`);
   if (Number(b.childSeats) > 0) lines.push(`👶 Sillas infantiles: ${b.childSeats}`);
   if (b.luggage) lines.push(`🧳 Equipaje: ${b.luggage}`);
@@ -26,7 +27,8 @@ export function buildWhatsappBookingText(b, { reference, vehicleName, serviceNam
   if (b.specialRequests) lines.push(`📝 Notas: ${b.specialRequests}`);
   lines.push('');
   lines.push(`Nombre: ${b.name}`);
-  if (lang && lang !== 'es') lines.push(`Idioma del cliente: ${lang.toUpperCase()}`);
+  const LANG_NAMES = { ca: 'catalán', en: 'inglés', fr: 'francés', de: 'alemán', ru: 'ruso', nl: 'neerlandés', zh: 'chino' };
+  if (lang && lang !== 'es') lines.push(`Idioma del cliente: ${LANG_NAMES[lang] || lang.toUpperCase()}`);
   return lines.join('\n');
 }
 

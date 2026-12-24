@@ -1,4 +1,4 @@
-const LOCALE_TAG = { es: 'es-ES', ca: 'ca-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', nl: 'nl-NL' };
+const LOCALE_TAG = { es: 'es-ES', ca: 'ca-ES', en: 'en-GB', fr: 'fr-FR', de: 'de-DE', ru: 'ru-RU', nl: 'nl-NL', zh: 'zh-CN' };
 
 export function formatMoney(amount, currency = 'EUR', lang = 'es', { decimals } = {}) {
   if (amount === null || amount === undefined) return '';

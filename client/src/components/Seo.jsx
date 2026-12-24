@@ -29,7 +29,7 @@ export function Seo({ title, description, image = '/images/hero.jpg', noindex = 
       {desc && <meta property="og:description" content={desc} />}
       <meta property="og:url" content={canonical} />
       <meta property="og:image" content={img} />
-      <meta property="og:locale" content={{ es: 'es_ES', ca: 'ca_ES', en: 'en_GB', fr: 'fr_FR', de: 'de_DE', ru: 'ru_RU', nl: 'nl_NL' }[lang]} />
+      <meta property="og:locale" content={{ es: 'es_ES', ca: 'ca_ES', en: 'en_GB', fr: 'fr_FR', de: 'de_DE', ru: 'ru_RU', nl: 'nl_NL', zh: 'zh_CN' }[lang]} />
       <meta name="twitter:card" content="summary_large_image" />
       {jsonLd && <script type="application/ld+json">{JSON.stringify(jsonLd)}</script>}
     </>

@@ -200,6 +200,13 @@ export function BookingDetailPage() {
               <Row label="Tipo">{b.tripType === 'return' ? 'Ida y vuelta' : 'Solo ida'}</Row>
               {b.tripType === 'return' && <Row label="Vuelta">{formatDate(b.returnTrip.date, 'es')} · {b.returnTrip.time}</Row>}
               <Row label="Pasajeros">{b.passengers}</Row>
+              <Row label="Forma de pago">
+                {b.fareAgreement === 'fixed' ? (
+                  <span className="font-bold text-gold-600">Precio cerrado · acordar el precio con el cliente antes del viaje</span>
+                ) : (
+                  'Según taxímetro'
+                )}
+              </Row>
               <Row label="Vehículo">{b.vehicleName || 'Sin preferencia'}</Row>
               <Row label="Servicio">{b.serviceName}</Row>
               <Row label="Nº de vuelo">{b.flightNumber}</Row>

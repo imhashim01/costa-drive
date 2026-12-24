@@ -4,6 +4,15 @@ const stripes = (colors, vertical = false) =>
     vertical ? <rect key={i} x={(i * 30) / colors.length} y="0" width={30 / colors.length} height="20" fill={c} /> : <rect key={i} x="0" y={(i * 20) / colors.length} width="30" height={20 / colors.length} fill={c} />,
   );
 
+const star = (cx, cy, r, rot = 0) => {
+  const pts = Array.from({ length: 10 }, (_, i) => {
+    const a = ((i * 36 + rot - 90) * Math.PI) / 180;
+    const d = i % 2 ? r * 0.382 : r;
+    return `${(cx + d * Math.cos(a)).toFixed(2)},${(cy + d * Math.sin(a)).toFixed(2)}`;
+  });
+  return <polygon key={`${cx}-${cy}`} points={pts.join(' ')} fill="#FFDE00" />;
+};
+
 const FLAGS = {
   es: (
     <>
@@ -30,6 +39,16 @@ const FLAGS = {
   de: stripes(['#000', '#DD0000', '#FFCE00']),
   ru: stripes(['#fff', '#0039A6', '#D52B1E']),
   nl: stripes(['#AE1C28', '#fff', '#21468B']),
+  zh: (
+    <>
+      <rect width="30" height="20" fill="#EE1C25" />
+      {star(5, 5, 3)}
+      {star(10, 2, 1, 23)}
+      {star(12, 4, 1, 46)}
+      {star(12, 7, 1, 70)}
+      {star(10, 9, 1, 21)}
+    </>
+  ),
 };
 
 export function Flag({ code, className = 'h-3.5 w-5' }) {

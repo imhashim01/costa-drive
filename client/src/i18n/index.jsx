@@ -6,6 +6,7 @@ import fr from './locales/fr.js';
 import nl from './locales/nl.js';
 import de from './locales/de.js';
 import ru from './locales/ru.js';
+import zh from './locales/zh.js';
 import { storage } from '../utils/storage.js';
 
 export const LOCALES = [
@@ -16,6 +17,7 @@ export const LOCALES = [
   { code: 'de', short: 'DE', dict: de },
   { code: 'ru', short: 'RU', dict: ru },
   { code: 'nl', short: 'NL', dict: nl },
+  { code: 'zh', short: 'ZH', dict: zh },
 ];
 const DICTS = Object.fromEntries(LOCALES.map((l) => [l.code, l.dict]));
 const KEY = 'cd_lang';
@@ -62,11 +64,11 @@ export function I18nProvider({ children }) {
     [lang],
   );
 
-  /** Picks the current language from a { es, ca, en, fr, nl } object, falling back to Spanish. */
+  /** Picks the current language from a { es, ca, en, … } object. Chinese falls back to English, the rest to Spanish. */
   const L = useCallback((obj) => {
     if (!obj) return '';
     if (typeof obj === 'string') return obj;
-    return obj[lang] || obj.es || '';
+    return obj[lang] || (lang === 'zh' ? obj.en : '') || obj.es || '';
   }, [lang]);
 
   const value = useMemo(() => ({ lang, setLang, t, tRich, L }), [lang, setLang, t, tRich, L]);

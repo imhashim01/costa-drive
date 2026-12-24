@@ -1,6 +1,6 @@
 import mongoose from 'mongoose';
 
-export const LOCALES = ['es', 'ca', 'en', 'fr', 'de', 'ru', 'nl'];
+export const LOCALES = ['es', 'ca', 'en', 'fr', 'de', 'ru', 'nl', 'zh'];
 export const DEFAULT_LOCALE = 'es';
 
 /** Sub-schema for text translated into the supported languages. Spanish is the source language. */

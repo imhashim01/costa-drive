@@ -97,7 +97,7 @@ export const reviewSubmitSchema = z
       .toUpperCase()
       .regex(/^((CD|TS)-\d{6}-[A-Z0-9]{5})?$/, 'Referencia no válida')
       .default(''),
-    locale: z.enum(['es', 'ca', 'en', 'fr', 'de', 'ru', 'nl']).default('es'),
+    locale: z.enum(['es', 'ca', 'en', 'fr', 'de', 'ru', 'nl', 'zh']).default('es'),
     consent: z.literal(true, { errorMap: () => ({ message: 'Debes aceptar la política de privacidad.' }) }),
     website: z.string().max(0).optional().default(''), // honeypot: real people leave it empty
   })

@@ -38,7 +38,7 @@ function BenefitsEditor({ label, value = [], onChange, withText = true }) {
   );
 }
 
-const L5 = (o = {}) => Object.fromEntries(['es', 'ca', 'en', 'fr', 'de', 'ru', 'nl'].map((l) => [l, o?.[l] || '']));
+const L5 = (o = {}) => Object.fromEntries(['es', 'ca', 'en', 'fr', 'de', 'ru', 'nl', 'zh'].map((l) => [l, o?.[l] || '']));
 
 export function SettingsAdminPage() {
   const toast = useToast();

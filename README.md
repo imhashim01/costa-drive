@@ -214,6 +214,11 @@ npm run seed:demo           # optional starting content (pickup points, destinat
 Then in Admin: delete the demo testimonials and review every item marked DEMO.
 After future updates that add indexes: `npm run db:indexes`.
 
+To apply the client's content changes to a live database without touching what was edited in the admin
+(fare corrections, removed fares, Chinese texts): `npm run update:content` shows what would change, and
+`npm run update:content -- --apply` saves it. Safe to run more than once. Do not use `seed:demo -- --reset`
+on a live site: it replaces the site texts.
+
 ### Why it uses very little Vercel usage (Fluid Active CPU, Fast Origin Transfer, Fast Data Transfer)
 - **Same domain** for site and API → no CORS pre-flight requests (they would double the function calls).
 - **Public data is CDN-cached**: `/api/site` returns settings, services, fleet, pricing and reviews in
